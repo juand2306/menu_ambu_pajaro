@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Ambú Café — Menú Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════ VARIABLES ═══════════════ */
+:root {
+  --cr:   #FDFBF4;
+  --cr2:  #F5EDD5;
+  --tl:   #3E9E78;
+  --tld:  #2B7A5A;
+  --tlm:  #52B48C;
+  --tll:  #A8D8BE;
+  --or:   #F07228;
+  --ord:  #C85518;
+  --orl:  #F89860;
+  --bb:   #1E5EA8;
+  --bbd:  #133C78;
+  --bbl:  #4882C8;
+  --gd:   #C8A018;
+  --tx:   #1A1814;
+  --txm:  #3A2A18;
+  --txs:  #6A5040;
+  --txu:  rgba(58,42,24,.44);
+  --nav:  rgba(253,251,244,.97);
+  --svg-bean: url("data:image/svg+xml,%3Csvg width='140' height='140' xmlns='http://www.w3.org/2000/svg'%3E%3Cg transform='rotate(-32 22 28)'%3E%3Cellipse cx='22' cy='28' rx='11' ry='6.5' fill='none' stroke='rgba(62,158,120,.10)' stroke-width='1.4'/%3E%3Cline x1='12' y1='28' x2='32' y2='28' stroke='rgba(62,158,120,.08)' stroke-width='1'/%3E%3C/g%3E%3Cpath d='M95 10 C106 3 116 7 118 17 C110 27 97 24 95 10Z' fill='rgba(62,158,120,.08)'/%3E%3Cpath d='M96 11 C104 6 111 10 110 17' stroke='rgba(62,158,120,.07)' stroke-width='.8' fill='none'/%3E%3Cg transform='rotate(48 118 72)'%3E%3Cellipse cx='118' cy='72' rx='9' ry='5.5' fill='none' stroke='rgba(62,158,120,.08)' stroke-width='1.2'/%3E%3Cline x1='110' y1='72' x2='126' y2='72' stroke='rgba(62,158,120,.07)' stroke-width='.9'/%3E%3C/g%3E%3Cpath d='M18 105 C10 96 12 84 20 79 C28 84 30 96 18 105Z' fill='rgba(62,158,120,.08)'/%3E%3Cg transform='rotate(-15 72 118)'%3E%3Cellipse cx='72' cy='118' rx='10' ry='6' fill='none' stroke='rgba(62,158,120,.09)' stroke-width='1.3'/%3E%3Cline x1='62' y1='118' x2='82' y2='118' stroke='rgba(62,158,120,.07)' stroke-width='.9'/%3E%3C/g%3E%3Ccircle cx='38' cy='12' r='2.2' fill='rgba(240,114,40,.12)'/%3E%3Ccircle cx='130' cy='42' r='1.8' fill='rgba(240,114,40,.11)'/%3E%3Ccircle cx='78' cy='135' r='2' fill='rgba(240,114,40,.11)'/%3E%3Ccircle cx='8' cy='68' r='1.6' fill='rgba(62,158,120,.11)'/%3E%3Ccircle cx='138' cy='105' r='1.5' fill='rgba(62,158,120,.10)'/%3E%3Ccircle cx='58' cy='90' r='1.3' fill='rgba(240,114,40,.09)'/%3E%3C/svg%3E");
+}
+
+/* ═══════════════ RESET & BASE ═══════════════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--cr);color:var(--tx);font-family:'Jost',sans-serif;font-weight:300;overflow-x:hidden}
+
+/* Grain overlay */
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.28;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.045'/%3E%3C/svg%3E");
+  background-size:256px}
+
+/* Bean mosaic pattern */
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:var(--svg-bean);background-size:140px 140px;opacity:.75;}
+
+/* ═══════════════ HERO ═══════════════ */
+.hero{min-height:100svh;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  background:linear-gradient(175deg,#FDFBF4 0%,#FDFBF4 55%,#F0F8EE 75%,#D8EEDD 92%,#C0E0CC 100%)}
+
+.hero::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;opacity:1;
+  background-image:var(--svg-bean);background-size:140px 140px;}
+
+.hero::after{content:'';position:absolute;bottom:35%;left:50%;transform:translateX(-50%);
+  width:70%;height:200px;
+  background:radial-gradient(ellipse,rgba(200,160,24,.14) 0%,rgba(240,114,40,.06) 45%,transparent 75%);
+  pointer-events:none;z-index:1;
+  animation:sunGlow 8s ease-in-out infinite;}
+@keyframes sunGlow{0%,100%{opacity:.7;transform:translateX(-50%) scale(1);}50%{opacity:1;transform:translateX(-50%) scale(1.12);}}
+
+/* Orange top strip */
+.hero-strip{position:absolute;top:0;left:0;right:0;height:7px;z-index:10;
+  background:linear-gradient(to right,#B04A10,#E06818,#F07228,#E8821A,#F07228,#E06818,#B04A10)}
+.hero-strip::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1.5px;background:rgba(0,0,0,.18)}
+
+/* ── BIRD (único elemento, dentro del hero) ── */
+.hero-bird{
+  position:absolute;
+  left:-20%;
+  bottom:-120px;
+  width:85vw;
+  max-width:420px;
+  z-index:2;
+  filter:drop-shadow(8px -4px 28px rgba(30,94,168,.25));
+  animation:bFloat 7s ease-in-out infinite;
+  transform-origin:bottom left;
+  pointer-events:none;
+}
+.hero-bird img{
+  width:100%;
+  height:auto;
+  display:block;
+}
+@keyframes bFloat{
+  0%,100%{transform:translateY(0) rotate(0deg);}
+  40%{transform:translateY(-10px) rotate(-1deg);}
+  70%{transform:translateY(-4px) rotate(.7deg);}
+}
+@media(min-width:768px){
+  .hero-bird{ width:clamp(260px,22vw,380px); left:1%; bottom:-20px; }
+}
+
+/* Botanical landscape */
+.hero-land{position:absolute;bottom:0;left:0;right:0;height:44%;z-index:3;pointer-events:none}
+.hero-land svg{width:100%;height:100%;display:block}
+
+/* ── HERO CONTENT ── */
+.hero-cnt{position:relative;z-index:7;display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:clamp(5rem,13svh,9rem) 24px clamp(5rem,38svh,10rem);gap:0}
+
+.badge{width:clamp(88px,20vw,115px);height:clamp(88px,20vw,115px);margin-bottom:clamp(.9rem,2.5vw,1.6rem);
+  filter:drop-shadow(0 6px 20px rgba(155,34,24,.45));
+  animation:bDrop 1.1s cubic-bezier(.34,1.56,.64,1) .15s both, badgeGlow 4s ease-in-out 1.5s infinite;}
+@keyframes bDrop{from{opacity:0;transform:scale(.3) rotate(-12deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes badgeGlow{
+  0%,100%{filter:drop-shadow(0 6px 20px rgba(155,34,24,.45));}
+  50%{filter:drop-shadow(0 10px 36px rgba(155,34,24,.72)) drop-shadow(0 0 22px rgba(240,114,40,.28));}}
+
+.hero-label{font-size:clamp(.44rem,1.7vw,.56rem);font-weight:600;letter-spacing:.5em;text-transform:uppercase;
+  color:rgba(62,158,120,.75);margin-bottom:clamp(.5rem,1.8vw,.9rem);animation:fUp .9s ease .7s both}
+
+.hero-title{
+  font-family:'DM Serif Display',serif;font-size:clamp(4.5rem,24vw,8.5rem);font-weight:400;
+  line-height:.85;letter-spacing:-.02em;
+  background:linear-gradient(120deg,#1A1814 0%,#1A1814 38%,rgba(200,160,24,.45) 50%,#1A1814 62%,#1A1814 100%);
+  background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:fUp .9s ease .8s both, titleShimmer 7s linear 2.5s infinite;}
+.hero-title .it{
+  background:none;-webkit-background-clip:unset;background-clip:unset;
+  color:var(--tl);-webkit-text-fill-color:var(--tl);font-style:italic;}
+.hero-sub{display:block;font-family:'Libre Baskerville',serif;font-style:italic;
+  font-size:.38em;letter-spacing:.22em;color:rgba(62,158,120,.6);margin-top:.12em;
+  background:none;-webkit-background-clip:unset;background-clip:unset;-webkit-text-fill-color:rgba(62,158,120,.6);}
+
+.hero-orn{display:flex;align-items:center;gap:9px;margin:clamp(.7rem,2vw,1.2rem) 0;animation:fUp .9s ease .95s both}
+.hero-orn::before,.hero-orn::after{content:'';width:48px;height:1px;background:linear-gradient(to right,transparent,rgba(62,158,120,.35))}
+.hero-orn::after{background:linear-gradient(to left,transparent,rgba(62,158,120,.35))}
+.hero-orn-gem{width:5px;height:5px;transform:rotate(45deg);background:var(--tl)}
+
+.hero-tag{font-family:'Libre Baskerville',serif;font-style:italic;font-size:clamp(.85rem,3.3vw,1.1rem);
+  color:rgba(58,42,24,.55);letter-spacing:.04em;animation:fUp .9s ease 1.05s both}
+
+.hero-cta{display:flex;flex-direction:column;align-items:center;gap:7px;margin-top:clamp(1.2rem,4vw,2rem);cursor:pointer;animation:fUp .9s ease 1.2s both}
+.hero-cta-t{font-size:.5rem;font-weight:600;letter-spacing:.4em;text-transform:uppercase;color:rgba(62,158,120,.6)}
+.hero-arrow{width:19px;height:19px;border-right:1.5px solid rgba(62,158,120,.5);border-bottom:1.5px solid rgba(62,158,120,.5);transform:rotate(45deg);animation:aP 2s ease infinite}
+@keyframes aP{0%,100%{opacity:.4;transform:rotate(45deg) translateY(0)}50%{opacity:.8;transform:rotate(45deg) translateY(6px)}}
+
+/* ── HERO PARTICLES ── */
+.hero-particle{position:absolute;pointer-events:none;z-index:2;border-radius:50%;animation:particleFloat linear infinite;}
+@keyframes particleFloat{
+  0%{transform:translateY(60vh) rotate(0deg) scale(.5);opacity:0;}
+  8%{opacity:.85;}92%{opacity:.6;}
+  100%{transform:translateY(-8vh) rotate(540deg) scale(1.2);opacity:0;}}
+
+/* ═══════════════ MARQUEE ═══════════════ */
+.mband{background:linear-gradient(to right,var(--ord),var(--or),#F48030,var(--or),var(--ord));padding:10px 0;overflow:hidden;white-space:nowrap;position:relative;z-index:1;
+  border-top:1px solid rgba(0,0,0,.06);border-bottom:1px solid rgba(0,0,0,.1)}
+.mband:hover .mtrack{animation-play-state:paused;}
+.mtrack{display:inline-flex;animation:mroll 22s linear infinite}
+.mitem{font-size:.55rem;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,248,236,.9);padding:0 24px}
+.mitem::after{content:' · ';opacity:.5}
+@keyframes mroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ═══════════════ NAV ═══════════════ */
+.nav{position:sticky;top:0;z-index:100;background:var(--nav);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(62,158,120,.13);box-shadow:0 4px 22px rgba(0,0,0,.06)}
+.nav-in{display:flex;gap:2px;padding:9px 12px 0;overflow-x:auto;scrollbar-width:none;min-width:max-content}
+.nav-in::-webkit-scrollbar{display:none}
+.ntab{display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 16px 9px;
+  border-radius:9px 9px 0 0;cursor:pointer;border:none;background:transparent;transition:all .28s ease;min-width:68px;position:relative}
+.ntab svg{width:22px;height:22px;fill:none;stroke:var(--txs);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke .28s}
+.ntab span{font-size:.5rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--txs);transition:color .28s}
+.ntab.active,.ntab:hover{background:rgba(62,158,120,.07)}
+.ntab.active svg,.ntab:hover svg{stroke:var(--tl)}
+.ntab.active span,.ntab:hover span{color:var(--tl)}
+.ntab.active::after{content:'';position:absolute;bottom:0;left:20%;right:20%;height:2px;background:var(--tl);border-radius:2px 2px 0 0;
+  animation:tabLine .32s cubic-bezier(.34,1.56,.64,1) forwards;transform-origin:center;transform:scaleX(0);}
+@keyframes tabLine{to{transform:scaleX(1)}}
+
+/* ═══════════════ SECTIONS ═══════════════ */
+.sec{position:relative;overflow:hidden;z-index:1;padding:52px 20px 44px;
+  opacity:0;transform:translateY(20px);transition:opacity .8s ease,transform .8s ease;}
+.sec.vis-sec{opacity:1;transform:none;}
+.sec-hot{background:linear-gradient(160deg,#FDFBF4 0%,#F8F2E2 100%)}
+.sec-cold{background:linear-gradient(160deg,#EFF8F4 0%,#E4F2ED 60%,#F2EBD8 100%)}
+.sec-food{background:linear-gradient(160deg,#F0F8EE 0%,#E8F4E4 60%,#F5EDD5 100%)}
+.sec-beer{background:linear-gradient(160deg,#FAF5EC 0%,#F2EAD4 100%)}
+
+.sec-hd{text-align:center;margin-bottom:30px;position:relative;}
+.sec-ey{display:block;font-size:.52rem;font-weight:600;letter-spacing:.46em;text-transform:uppercase;margin-bottom:7px}
+.sec-hot  .sec-ey{color:var(--ord)}
+.sec-cold .sec-ey{color:var(--bb)}
+.sec-food .sec-ey{color:var(--tld)}
+.sec-beer .sec-ey{color:#7A4A28}
+
+.sec-ttl{font-family:'DM Serif Display',serif;font-size:clamp(1.9rem,8vw,2.9rem);font-weight:400;color:var(--tx)}
+.sec-ttl em{font-style:italic}
+.sec-hot  .sec-ttl em{color:var(--ord)}
+.sec-cold .sec-ttl em{color:var(--bb)}
+.sec-food .sec-ttl em{color:var(--tl)}
+.sec-beer .sec-ttl em{color:#7A4A28}
+
+.sec-rule{display:flex;align-items:center;gap:7px;width:90px;margin:11px auto 0;overflow:hidden;}
+.sec-rule::before,.sec-rule::after{content:'';flex:1;height:1px;background:linear-gradient(to right,transparent,rgba(62,158,120,.25))}
+.sec-rule::after{background:linear-gradient(to left,transparent,rgba(62,158,120,.25))}
+.rDot{width:4px;height:4px;transform:rotate(45deg)}
+.sec-hot  .rDot{background:var(--ord)}
+.sec-cold .rDot{background:var(--bb)}
+.sec-food .rDot{background:var(--tl)}
+.sec-beer .rDot{background:#7A4A28}
+
+/* Section menu particles */
+.menu-particle{position:absolute;pointer-events:none;z-index:0;animation:menuParticleAnim ease-in-out infinite;}
+@keyframes menuParticleAnim{0%,100%{transform:translateY(0) scale(1);opacity:.18;}50%{transform:translateY(-22px) scale(1.15);opacity:.55;}}
+.mp-bean{width:14px;height:9px;border-radius:50%;background:transparent;border:1.5px solid rgba(62,158,120,.55);position:relative;}
+.mp-bean::after{content:'';position:absolute;top:50%;left:10%;right:10%;height:1px;background:rgba(62,158,120,.4);transform:translateY(-50%);}
+.mp-leaf{width:12px;height:18px;background:rgba(62,158,120,.38);clip-path:polygon(50% 0%,100% 35%,85% 100%,15% 100%,0% 35%);}
+.mp-drop{width:8px;height:11px;background:rgba(62,158,120,.42);border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;transform:rotate(180deg);}
+.mp-spark{width:10px;height:10px;background:rgba(200,160,24,.65);clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+  animation:menuParticleAnim ease-in-out infinite,sparkSpin linear infinite;}
+@keyframes sparkSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.mp-dot{border-radius:50%;background:rgba(240,114,40,.55);}
+
+/* ═══════════════ CARDS ═══════════════ */
+.cgrid{display:grid;grid-template-columns:1fr;gap:8px;max-width:520px;margin:0 auto}
+.card{background:#FFFDF6;border:1px solid rgba(62,158,120,.09);border-radius:14px;padding:13px 15px;
+  display:flex;align-items:center;gap:13px;cursor:pointer;position:relative;overflow:hidden;
+  opacity:0;transform:translateY(22px);
+  box-shadow:0 2px 10px rgba(0,0,0,.05);
+  transform-style:preserve-3d;perspective:800px;
+  transition:box-shadow .38s cubic-bezier(.23,1,.32,1),border-color .38s cubic-bezier(.23,1,.32,1),transform .38s cubic-bezier(.23,1,.32,1);}
+.card.vis{animation:cIn .55s cubic-bezier(.23,1,.32,1) both}
+@keyframes cIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.card:hover{transform:translateY(-4px) rotateX(1.5deg) scale(1.005);box-shadow:0 8px 28px rgba(0,0,0,.10);border-color:rgba(62,158,120,.2)}
+.card:active{transform:scale(.99)}
+
+/* Accent bar */
+.card::before{content:'';position:absolute;left:0;top:14%;bottom:14%;width:3px;border-radius:0 3px 3px 0;transition:all .33s}
+.card:hover::before{top:0;bottom:0}
+.ch .card::before,.ch.card::before{background:var(--or)}
+.cc .card::before,.cc.card::before{background:var(--bb)}
+.cf .card::before,.cf.card::before{background:var(--tl)}
+.cb .card::before,.cb.card::before{background:#8A5028}
+.ca .card::before,.ca.card::before{background:#8B1A1A}
+.csp{background:linear-gradient(135deg,#FFFEF2 0%,#FBF5DC 100%);border-color:rgba(200,160,24,.2)}
+
+.card:hover .cprice{animation:pricePulse .4s ease;}
+@keyframes pricePulse{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
+
+/* ── IMAGEN DE CARD (thumbnail 66×66) ── */
+.cimg{width:66px;height:66px;border-radius:11px;flex-shrink:0;overflow:hidden;background:var(--cr2);
+  border:1px solid rgba(62,158,120,.09);position:relative;display:flex;align-items:center;justify-content:center}
+/* placeholder SVG — visible cuando no hay imagen real */
+.cimg-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:opacity .4s;z-index:1;}
+.cimg-ph svg{width:28px;height:28px;animation:phP 3s ease-in-out infinite}
+@keyframes phP{0%,100%{opacity:.22;transform:scale(1)}50%{opacity:.38;transform:scale(1.06)}}
+/* imagen real sobre el placeholder */
+.cimg img.thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s,transform .4s;z-index:2;}
+.cimg img.thumb.ld{opacity:1;animation:imgIn .5s ease;}
+.cimg img.thumb.ld ~ .cimg-ph{opacity:0;}  /* oculta placeholder cuando imagen cargó */
+.card:hover .cimg img.thumb{transform:scale(1.07)}
+@keyframes imgIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+
+.cinfo{flex:1;min-width:0}
+.cname{font-family:'DM Serif Display',serif;font-size:.97rem;font-weight:400;color:var(--tx);line-height:1.2;margin-bottom:3px}
+.cdesc{font-family:'Libre Baskerville',serif;font-style:italic;font-size:.75rem;color:var(--txu);line-height:1.44;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.cbdg{display:inline-flex;align-items:center;font-family:'Jost',sans-serif;font-size:.43rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;padding:2px 8px;border-radius:100px;margin-top:5px;
+  animation:badgeIn .5s cubic-bezier(.34,1.56,.64,1) both;}
+@keyframes badgeIn{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
+.bh{background:rgba(240,114,40,.09);color:var(--ord);border:1px solid rgba(240,114,40,.2)}
+.bc{background:rgba(30,94,168,.08);color:var(--bbd);border:1px solid rgba(30,94,168,.2)}
+.bf{background:rgba(62,158,120,.09);color:var(--tld);border:1px solid rgba(62,158,120,.2)}
+.bb2{background:rgba(138,80,40,.08);color:#7A4020;border:1px solid rgba(138,80,40,.2)}
+.ba{background:rgba(139,26,26,.08);color:#8B1A1A;border:1px solid rgba(139,26,26,.2)}
+.bp{background:rgba(200,160,24,.1);color:#9A7808;border:1px solid rgba(200,160,24,.25)}
+
+.cprice{font-family:'DM Serif Display',serif;font-size:1.04rem;white-space:nowrap;text-align:right;flex-shrink:0}
+.ch .cprice,.ch.card .cprice{color:var(--ord)}
+.cc .cprice,.cc.card .cprice{color:var(--bb)}
+.cf .cprice,.cf.card .cprice{color:var(--tld)}
+.cb .cprice,.cb.card .cprice{color:#7A4020}
+.cprice small{display:block;font-family:'Jost',sans-serif;font-size:.42rem;font-weight:400;color:var(--txu);letter-spacing:.08em}
+
+/* ═══════════════ DIVIDER ═══════════════ */
+.div{height:1px;background:linear-gradient(to right,transparent 0%,rgba(62,158,120,.22) 20%,rgba(62,158,120,.38) 50%,rgba(62,158,120,.22) 80%,transparent 100%);position:relative;z-index:1;overflow:hidden;}
+.div::before{content:'';position:absolute;top:0;left:-100%;width:40%;height:100%;
+  background:linear-gradient(to right,transparent,rgba(62,158,120,.55),transparent);
+  animation:shimmer 5s ease-in-out infinite;z-index:1;}
+@keyframes shimmer{0%{left:-100%}60%,100%{left:150%}}
+.div::after{content:'✦';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--cr);padding:0 13px;font-size:.4rem;color:rgba(62,158,120,.3)}
+
+/* ═══════════════ REVEAL ═══════════════ */
+.rev{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.rev.on{opacity:1;transform:none}
+
+/* ═══════════════ BACK TO TOP ═══════════════ */
+.btt{position:fixed;bottom:20px;right:17px;width:42px;height:42px;background:var(--tl);color:#fff;
+  border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;
+  cursor:pointer;z-index:200;opacity:0;transform:translateY(20px);transition:all .35s ease;box-shadow:0 5px 18px rgba(62,158,120,.35)}
+.btt.on{opacity:1;transform:none}
+.btt:hover{background:var(--tlm);transform:translateY(-2px)}
+
+/* ═══════════════ FOOTER ═══════════════ */
+.foot{position:relative;z-index:1;background:linear-gradient(165deg,#185C3A 0%,#226844 40%,#124E2E 100%);
+  padding:58px 24px 42px;text-align:center;overflow:hidden}
+.foot::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:1;
+  background-image:url("data:image/svg+xml,%3Csvg width='90' height='90' xmlns='http://www.w3.org/2000/svg'%3E%3Cellipse cx='18' cy='18' rx='8' ry='5' fill='none' stroke='rgba(255,255,255,.06)' stroke-width='1' transform='rotate(-30 18 18)'/%3E%3Cpath d='M62 8 C70 3 77 6 79 14 C73 21 63 19 62 8Z' fill='rgba(255,255,255,.04)'/%3E%3Cellipse cx='72' cy='55' rx='6.5' ry='4' fill='none' stroke='rgba(255,255,255,.05)' stroke-width='.9' transform='rotate(45 72 55)'/%3E%3C/svg%3E");
+  background-size:90px 90px}
+.flogo{width:76px;height:76px;margin:0 auto 18px;
+  animation:footGlow 5s ease-in-out infinite;}
+@keyframes footGlow{0%,100%{filter:drop-shadow(0 4px 14px rgba(0,0,0,.45));}50%{filter:drop-shadow(0 6px 28px rgba(62,158,120,.6)) drop-shadow(0 0 18px rgba(200,160,24,.35));}}
+
+.fname{font-family:'DM Serif Display',serif;font-size:2.3rem;color:#F0E6C4;margin-bottom:4px;letter-spacing:.04em}
+.ftag{font-family:'Libre Baskerville',serif;font-style:italic;font-size:.9rem;color:rgba(232,222,186,.75);margin-bottom:20px}
+.fline{width:56px;height:1px;background:linear-gradient(to right,transparent,rgba(200,160,24,.5),transparent);margin:0 auto 17px}
+.fdesc{font-family:'Libre Baskerville',serif;font-style:italic;font-size:.86rem;color:rgba(232,222,186,.72);line-height:1.85;max-width:255px;margin:0 auto 24px}
+.ftags{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin-bottom:26px}
+.ftag2{font-family:'Jost',sans-serif;font-size:.46rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;
+  color:rgba(200,160,24,.85);border:1px solid rgba(200,160,24,.38);padding:6px 13px;border-radius:100px}
+.fcopy{font-family:'Jost',sans-serif;font-size:.46rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(232,222,186,.45)}
+
+.foot-sep{width:80%;max-width:320px;height:1px;background:linear-gradient(to right,transparent,rgba(62,158,120,.45),rgba(200,160,24,.45),rgba(62,158,120,.45),transparent);margin:0 auto 20px;}
+
+/* ═══════════════ MODAL ═══════════════ */
+.mbg{position:fixed;inset:0;background:rgba(10,20,8,.8);backdrop-filter:blur(16px) saturate(.4);
+  -webkit-backdrop-filter:blur(16px) saturate(.4);z-index:500;display:flex;align-items:flex-end;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .3s ease}
+.mbg.open{opacity:1;pointer-events:all}
+.msh{width:100%;max-width:540px;max-height:92dvh;
+  background:linear-gradient(160deg,#FFFDF6 0%,#F8F2E0 60%,#F0E8CC 100%);
+  border-radius:24px 24px 0 0;border-top:1px solid rgba(62,158,120,.18);overflow:hidden;display:flex;flex-direction:column;
+  transform:translateY(100%);transition:transform .46s cubic-bezier(.16,1,.3,1)}
+.mbg.open .msh{transform:none}
+.mpull{width:35px;height:4px;background:rgba(62,158,120,.22);border-radius:100px;margin:12px auto 0;flex-shrink:0}
+
+/* ── IMAGEN DEL MODAL (215px hero) ── */
+.mhero{position:relative;height:215px;flex-shrink:0;overflow:hidden;background:linear-gradient(135deg,var(--cr2),var(--tll))}
+/* imagen real del modal */
+.mhero img.mhero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s;z-index:2;}
+.mhero img.mhero-img.ld{opacity:1;}
+/* placeholder del modal — se oculta cuando carga imagen */
+.mhero-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;z-index:1;}
+.mhero-ph svg{opacity:.22;animation:phP 2.5s ease infinite}
+.mhero-ph span{font-family:'Jost',sans-serif;font-size:.46rem;letter-spacing:.3em;text-transform:uppercase;color:var(--txs);opacity:.45}
+.mhero img.mhero-img.ld ~ .mhero-ph{display:none;}
+
+.mfade{position:absolute;bottom:0;left:0;right:0;height:75px;background:linear-gradient(to top,#F8F2E0,transparent);z-index:3;}
+.mcls{position:absolute;top:11px;left:13px;width:33px;height:33px;background:rgba(248,242,224,.9);backdrop-filter:blur(8px);
+  border:1px solid rgba(62,158,120,.18);border-radius:50%;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:.82rem;color:var(--tl);z-index:10;transition:background .2s}
+.mbadge{position:absolute;top:11px;right:13px;font-family:'Jost',sans-serif;font-size:.44rem;font-weight:600;
+  letter-spacing:.13em;text-transform:uppercase;padding:4px 11px;border-radius:100px;backdrop-filter:blur(8px);z-index:4;}
+
+.mbody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:17px 21px 38px;scrollbar-width:none}
+.mbody::-webkit-scrollbar{display:none}
+.mtop{display:flex;justify-content:space-between;align-items:flex-start;gap:11px;margin-bottom:11px}
+.mname{font-family:'DM Serif Display',serif;font-size:clamp(1.3rem,5.5vw,1.8rem);font-weight:400;color:var(--tx);line-height:1.1;flex:1}
+.mpb{text-align:right;flex-shrink:0}
+.mprice{font-family:'DM Serif Display',serif;font-size:1.5rem;color:var(--tl)}
+.mplbl{font-family:'Jost',sans-serif;font-size:.44rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--txu)}
+.mrule{height:1px;background:linear-gradient(to right,transparent,rgba(62,158,120,.2),transparent);margin:11px 0}
+.mdesc{font-family:'Libre Baskerville',serif;font-size:.95rem;line-height:1.75;color:var(--txm);margin-bottom:17px}
+.msec{font-family:'Jost',sans-serif;font-size:.47rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--tl);margin-bottom:9px;display:flex;align-items:center;gap:8px}
+.msec::after{content:'';flex:1;height:1px;background:rgba(62,158,120,.15)}
+.mings{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:17px}
+.ming{background:rgba(62,158,120,.05);border:1px solid rgba(62,158,120,.14);border-radius:100px;
+  padding:5px 11px;font-family:'Libre Baskerville',serif;font-style:italic;font-size:.8rem;color:var(--txm);display:flex;align-items:center;gap:4px}
+.mnote{background:rgba(200,160,24,.05);border-left:2px solid rgba(200,160,24,.35);border-radius:0 10px 10px 0;
+  padding:10px 13px;font-family:'Libre Baskerville',serif;font-style:italic;font-size:.84rem;color:var(--txs);line-height:1.65;margin-bottom:18px}
+.mcta{width:100%;padding:15px;background:linear-gradient(135deg,var(--tld) 0%,var(--tl) 55%,var(--tlm) 100%);
+  border:none;border-radius:13px;font-family:'DM Serif Display',serif;font-style:italic;font-size:.94rem;color:#FDFBF4;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;
+  background-size:200% 100%;
+  transition:transform .2s,box-shadow .2s;box-shadow:0 4px 17px rgba(62,158,120,.28);
+  animation:ctaShimmer 3s linear infinite;}
+.mcta:active{transform:scale(.98)}
+@keyframes ctaShimmer{0%{background-position:100% 0;}100%{background-position:-100% 0;}}
+
+/* ═══════════════ SHARED KEYFRAMES ═══════════════ */
+@keyframes fUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes titleShimmer{0%{background-position:220% center;}100%{background-position:-220% center;}}
+@keyframes sparkBurst{0%{transform:scale(1);opacity:.8;}100%{transform:scale(3.5);opacity:0;}}
+
+@media(max-width:380px){
+  .hero-title{font-size:3.9rem}
+  .ntab{min-width:62px;padding:6px 11px 8px}
+  .card{padding:11px 13px}
+  .hero-bird{width:clamp(140px,70vw,260px);}
+}
+</style>
+</head>
+<body>
+
+<button class="btt" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section class="hero" id="inicio">
+  <div class="hero-strip"></div>
+
+  <!-- Partículas del hero -->
+  <div class="hero-particle" style="width:7px;height:7px;background:rgba(62,100,40,.55);left:12%;animation-duration:19s;animation-delay:0s;"></div>
+  <div class="hero-particle" style="width:5px;height:5px;background:rgba(200,100,20,.50);left:28%;animation-duration:23s;animation-delay:4s;"></div>
+  <div class="hero-particle" style="width:9px;height:9px;background:rgba(42,120,80,.48);left:55%;animation-duration:17s;animation-delay:7s;"></div>
+  <div class="hero-particle" style="width:6px;height:6px;background:rgba(180,130,10,.55);left:75%;animation-duration:21s;animation-delay:11s;"></div>
+  <div class="hero-particle" style="width:4px;height:4px;background:rgba(200,80,20,.52);left:42%;animation-duration:26s;animation-delay:2s;"></div>
+  <div class="hero-particle" style="width:10px;height:10px;background:rgba(42,100,60,.42);left:88%;animation-duration:15s;animation-delay:5s;"></div>
+  <div class="hero-particle" style="width:5px;height:5px;background:rgba(160,110,8,.58);left:65%;animation-duration:20s;animation-delay:14s;"></div>
+
+  <!-- ── PÁJARO (dentro del hero, un único elemento) ── -->
+  <!-- Reemplaza /img/pajaro-SF.png con la URL real de tu imagen -->
+  <div class="hero-bird">
+    <img src="/img/pajaro SF.png" alt="Carraquil">
+  </div>
+
+  <!-- Paisaje botánico -->
+  <div class="hero-land">
+    <svg viewBox="0 0 800 240" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#9AD4B8"/><stop offset="100%" stop-color="#7ABCA0"/></linearGradient>
+        <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#52B890"/><stop offset="100%" stop-color="#389870"/></linearGradient>
+        <linearGradient id="h3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3E9E78"/><stop offset="100%" stop-color="#2A7A58"/></linearGradient>
+        <linearGradient id="h4" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2A7A58"/><stop offset="100%" stop-color="#1A5840"/></linearGradient>
+      </defs>
+      <path d="M0,240 L0,170 C60,150 120,162 180,148 C240,134 300,145 360,132 C420,119 480,138 540,125 C600,112 660,130 720,118 C760,110 790,120 800,115 L800,240Z" fill="url(#h1)" opacity=".8"/>
+      <path d="M0,240 L0,188 C40,172 80,182 120,168 C165,153 210,168 255,155 C300,142 348,160 395,147 C442,134 492,152 540,140 C588,128 636,146 684,134 C728,123 768,136 800,128 L800,240Z" fill="url(#h2)"/>
+      <path d="M0,240 L0,208 C35,195 70,205 108,196 C148,186 188,200 228,191 C268,182 310,196 352,187 C394,178 438,194 480,185 C522,176 566,192 608,183 C650,174 694,188 736,180 C764,174 786,182 800,178 L800,240Z" fill="url(#h3)"/>
+      <path d="M0,240 L0,222 C28,214 56,220 84,214 C114,207 144,216 174,210 C204,204 234,214 264,208 C294,202 326,212 358,207 C390,202 422,212 454,207 C486,202 520,212 552,207 C584,202 618,213 650,208 C682,203 716,213 748,208 C772,205 790,210 800,207 L800,240Z" fill="url(#h4)"/>
+      <path d="M0,240 C8,215 5,188 18,170 C28,158 40,162 42,175 C44,188 35,210 20,230 Z" fill="#3A9870"/>
+      <path d="M18,170 L20,230" stroke="rgba(255,255,255,.15)" stroke-width="1.2" fill="none"/>
+      <path d="M0,240 C-2,218 4,195 15,178 C25,165 38,168 38,182 C38,196 28,218 8,235 Z" fill="#2E8862" opacity=".8"/>
+      <path d="M30,240 C25,220 18,200 28,184 C36,172 48,174 50,186 C52,198 44,220 34,238 Z" fill="#52B890" opacity=".6"/>
+      <path d="M45,235 C38,222 32,208 40,196 C47,186 56,190 57,200 Z" fill="#3E9E78" opacity=".7"/>
+      <path d="M55,238 C50,226 46,212 54,200 C61,190 70,193 70,202 Z" fill="#4AAA86" opacity=".65"/>
+      <circle cx="62" cy="205" r="7.5" fill="#F07228"/>
+      <circle cx="55" cy="198" r="5.5" fill="#E86018"/>
+      <circle cx="70" cy="196" r="6" fill="#F08238"/>
+      <circle cx="78" cy="203" r="5" fill="#F07228"/>
+      <line x1="62" y1="213" x2="60" y2="228" stroke="#2A7A58" stroke-width="1.4"/>
+      <line x1="70" y1="202" x2="68" y2="220" stroke="#2A7A58" stroke-width="1.4"/>
+      <circle cx="50" cy="212" r="4.5" fill="#E03820" opacity=".85"/>
+      <line x1="50" y1="217" x2="48" y2="230" stroke="#2A7A58" stroke-width="1.2"/>
+      <path d="M90,238 L88,215 M88,215 C82,208 74,206 72,212 M88,215 C94,207 102,206 102,213" stroke="#1E6040" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <circle cx="71" cy="211" r="3.5" fill="#E03020"/>
+      <circle cx="103" cy="212" r="3.5" fill="#E03020"/>
+      <circle cx="78" cy="216" r="2.5" fill="#C02010" opacity=".7"/>
+      <path d="M380,240 C374,222 368,200 378,184 C386,172 398,174 400,186 C402,198 394,222 384,240Z" fill="#3E9870" opacity=".5"/>
+      <path d="M395,238 C390,225 386,210 394,198 C401,188 410,191 410,201Z" fill="#52B090" opacity=".55"/>
+      <path d="M800,240 C792,215 795,188 782,170 C772,158 760,162 758,175 C756,188 765,210 780,230 Z" fill="#3A9870"/>
+      <path d="M782,170 L780,230" stroke="rgba(255,255,255,.15)" stroke-width="1.2" fill="none"/>
+      <path d="M800,240 C802,218 796,195 785,178 C775,165 762,168 762,182 C762,196 772,218 792,235 Z" fill="#2E8862" opacity=".8"/>
+      <path d="M770,240 C775,220 782,200 772,184 C764,172 752,174 750,186 C748,198 756,220 766,238 Z" fill="#52B890" opacity=".6"/>
+      <path d="M755,235 C762,222 768,208 760,196 C753,186 744,190 743,200 Z" fill="#3E9E78" opacity=".7"/>
+      <path d="M743,238 C750,226 754,212 746,200 C739,190 730,193 730,202 Z" fill="#4AAA86" opacity=".65"/>
+      <circle cx="738" cy="205" r="7.5" fill="#F07228"/>
+      <circle cx="745" cy="197" r="5.5" fill="#E86018"/>
+      <circle cx="730" cy="196" r="6" fill="#F08238"/>
+      <circle cx="722" cy="204" r="5" fill="#F07228"/>
+      <line x1="738" y1="213" x2="740" y2="228" stroke="#2A7A58" stroke-width="1.4"/>
+      <line x1="730" y1="202" x2="732" y2="220" stroke="#2A7A58" stroke-width="1.4"/>
+      <circle cx="750" cy="213" r="4.5" fill="#E03820" opacity=".85"/>
+      <line x1="750" y1="218" x2="752" y2="230" stroke="#2A7A58" stroke-width="1.2"/>
+      <path d="M710,238 L712,215 M712,215 C718,208 726,206 728,212 M712,215 C706,207 698,206 698,213" stroke="#1E6040" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <circle cx="729" cy="211" r="3.5" fill="#E03020"/>
+      <circle cx="697" cy="212" r="3.5" fill="#E03020"/>
+      <ellipse cx="140" cy="190" rx="22" ry="28" fill="#2A7858" opacity=".6"/>
+      <ellipse cx="140" cy="180" rx="16" ry="20" fill="#3A9070" opacity=".65"/>
+      <rect x="138" y="210" width="4" height="22" fill="#1A5038" opacity=".5"/>
+      <ellipse cx="195" cy="185" rx="18" ry="24" fill="#2E8060" opacity=".55"/>
+      <ellipse cx="195" cy="176" rx="13" ry="17" fill="#3A9070" opacity=".6"/>
+      <rect x="193" y="205" width="4" height="25" fill="#1A5038" opacity=".45"/>
+      <ellipse cx="660" cy="190" rx="22" ry="28" fill="#2A7858" opacity=".6"/>
+      <ellipse cx="660" cy="180" rx="16" ry="20" fill="#3A9070" opacity=".65"/>
+      <rect x="658" y="210" width="4" height="22" fill="#1A5038" opacity=".5"/>
+      <ellipse cx="605" cy="185" rx="18" ry="24" fill="#2E8060" opacity=".55"/>
+      <ellipse cx="605" cy="176" rx="13" ry="17" fill="#3A9070" opacity=".6"/>
+      <rect x="603" y="205" width="4" height="25" fill="#1A5038" opacity=".45"/>
+      <circle cx="320" cy="210" r="5" fill="#F07228" opacity=".7"/>
+      <line x1="320" y1="215" x2="318" y2="228" stroke="#2A7A58" stroke-width="1.2"/>
+      <circle cx="480" cy="208" r="5" fill="#E86020" opacity=".65"/>
+      <line x1="480" y1="213" x2="482" y2="226" stroke="#2A7A58" stroke-width="1.2"/>
+    </svg>
+  </div>
+
+  <div class="hero-cnt">
+    <svg class="badge" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <defs><radialGradient id="bgr" cx="42%" cy="38%" r="62%"><stop offset="0%" stop-color="#9B2218"/><stop offset="100%" stop-color="#6A0E0A"/></radialGradient></defs>
+      <circle cx="100" cy="100" r="96" fill="url(#bgr)"/>
+      <circle cx="100" cy="100" r="96" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="2"/>
+      <circle cx="100" cy="100" r="87" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+      <polygon points="42,128 65,80 88,128" fill="rgba(255,255,255,.87)"/>
+      <polygon points="65,128 100,50 135,128" fill="white"/>
+      <polygon points="112,128 135,80 158,128" fill="rgba(255,255,255,.87)"/>
+      <polygon points="100,50 92,68 108,68" fill="rgba(255,255,255,.42)"/>
+      <polygon points="65,80 59,91 71,91" fill="rgba(255,255,255,.32)"/>
+      <polygon points="135,80 129,91 141,91" fill="rgba(255,255,255,.32)"/>
+      <circle cx="100" cy="68" r="13" fill="rgba(210,170,5,.85)"/>
+      <circle cx="100" cy="68" r="8" fill="rgba(240,220,40,.75)"/>
+      <text x="100" y="154" text-anchor="middle" fill="white" font-family="Georgia,'Times New Roman',serif" font-size="22" font-weight="bold" letter-spacing="4" opacity=".97">ambu</text>
+      <path d="M50 146 Q100 160 150 146" stroke="rgba(255,255,255,.2)" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    </svg>
+    <p class="hero-label">Cafetería Artesanal · Oporapa, Huila</p>
+    <h1 class="hero-title">AMB<span class="it">Ú</span><span class="hero-sub">Café Especial</span></h1>
+    <div class="hero-orn"><div class="hero-orn-gem"></div></div>
+    <p class="hero-tag">Sabores que conectan momentos</p>
+    <div class="hero-cta" onclick="document.getElementById('nav').scrollIntoView({behavior:'smooth'})">
+      <span class="hero-cta-t">Ver Menú</span>
+      <div class="hero-arrow"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MARQUEE ═══ -->
+<div class="mband" aria-hidden="true">
+  <div class="mtrack">
+    <span class="mitem">Bebidas Calientes</span><span class="mitem">Bebidas Frías</span><span class="mitem">Para Comer</span><span class="mitem">Cervezas</span><span class="mitem">100% Artesanal</span><span class="mitem">Café de Origen · Oporapa</span><span class="mitem">Variedad Caturra</span>
+    <span class="mitem">Bebidas Calientes</span><span class="mitem">Bebidas Frías</span><span class="mitem">Para Comer</span><span class="mitem">Cervezas</span><span class="mitem">100% Artesanal</span><span class="mitem">Café de Origen · Oporapa</span><span class="mitem">Variedad Caturra</span>
+  </div>
+</div>
+
+<!-- ═══ NAV ═══ -->
+<nav class="nav" id="nav">
+  <div class="nav-in">
+    <button class="ntab active" data-s="calientes" onclick="goTo('calientes',this)">
+      <svg viewBox="0 0 24 24"><path d="M8 2q.7 2 0 4m4-4q.7 2 0 4M6 8h12l-1.5 9a2 2 0 0 1-2 1.6H9.5a2 2 0 0 1-2-1.6Z"/><path d="M18 10h1.5a2 2 0 0 1 0 4H18"/><line x1="4" y1="20" x2="20" y2="20"/></svg>
+      <span>Calientes</span>
+    </button>
+    <button class="ntab" data-s="frias" onclick="goTo('frias',this)">
+      <svg viewBox="0 0 24 24"><path d="M7 3h10l-2 18H9Z"/><rect x="9.5" y="7" width="3" height="2" rx=".5"/><line x1="15" y1="3" x2="11" y2="21"/></svg>
+      <span>Frías</span>
+    </button>
+    <button class="ntab" data-s="comer" onclick="goTo('comer',this)">
+      <svg viewBox="0 0 24 24"><ellipse cx="12" cy="15" rx="8" ry="3"/><line x1="8" y1="4" x2="8" y2="12"/><line x1="6.5" y1="4" x2="6.5" y2="7"/><line x1="9.5" y1="4" x2="9.5" y2="7"/><line x1="6.5" y1="7" x2="9.5" y2="7"/><path d="M16 4c1.5 0 1.5 4 0 4v4"/></svg>
+      <span>Para Comer</span>
+    </button>
+    <button class="ntab" data-s="cervezas" onclick="goTo('cervezas',this)">
+      <svg viewBox="0 0 24 24"><path d="M10 2h4v3.5C16 7 17 9 17 11v9a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-9c0-2 1-4 3-5.5Z"/><rect x="8.5" y="12" width="7" height="4" rx=".5"/><line x1="10" y1="5" x2="14" y2="5"/></svg>
+      <span>Cervezas</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════
+     BEBIDAS CALIENTES
+     ═══════════════════════════════════════════════════ -->
+<section class="sec sec-hot" id="calientes">
+  <div class="sec-hd rev">
+    <div class="menu-particle mp-bean"  style="left:5%;top:15%;animation-duration:6s;animation-delay:0s;"></div>
+    <div class="menu-particle mp-leaf"  style="left:88%;top:25%;animation-duration:8s;animation-delay:1.5s;"></div>
+    <div class="menu-particle mp-spark" style="left:50%;top:10%;animation-duration:5s;animation-delay:.8s;width:12px;height:12px;"></div>
+    <div class="menu-particle mp-drop"  style="left:22%;top:60%;animation-duration:7s;animation-delay:2s;"></div>
+    <div class="menu-particle mp-dot"   style="left:75%;top:45%;animation-duration:9s;animation-delay:3s;width:9px;height:9px;"></div>
+    <span class="sec-ey">Para el alma</span>
+    <h2 class="sec-ttl">Bebidas <em>Calientes</em></h2>
+    <div class="sec-rule"><div class="rDot"></div></div>
+  </div>
+  <div class="cgrid">
+
+    <!-- ════ ESTRUCTURA DE CADA CARD ════
+         • data-p="Nombre exacto del producto" — abre el modal correcto
+         • data-thumb="URL_THUMBNAIL"          — imagen 66×66 de la card (dejar vacío si no tienes)
+         • data-img="URL_MODAL"                — imagen grande del modal  (dejar vacío si no tienes)
+         Si data-thumb o data-img están vacíos, se muestra el placeholder SVG automáticamente.
+    ════════════════════════════════════ -->
+
+    <div class="card ch" data-p="Espresso" data-thumb="data:image/jpeg;base64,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" data-img="data:image/jpeg;base64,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">
+      <div class="cimg">
+        <img class="thumb" src="" alt="Espresso">
+        <div class="cimg-ph"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(200,85,24,.45)" stroke-width="1.5" stroke-linecap="round"><path d="M8 2q.7 2 0 4m4-4q.7 2 0 4M6 8h12l-1.5 9a2 2 0 0 1-2 1.6H9.5a2 2 0 0 1-2-1.6Z"/><path d="M18 10h1.5a2 2 0 0 1 0 4H18"/></svg></div>
+      </div>
+      <div class="cinfo"><div class="cname">Espresso</div><div class="cdesc">18-20ml puro, denso y aromático, crema dorada perfecta</div><span class="cbdg bh">Clásico</span></div>
+      <div class="cprice">$4.000<small>COP</small></div>
+    </div>
+
+    <div class="card ch" data-p="Americano" data-thumb="data:image/jpeg;base64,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" data-img="data:image/jpeg;base64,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">
+      <div class="cimg">
+        <img class="thumb" src="" alt="Americano">
+        <div class="cimg-ph"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(200,85,24,.45)" stroke-width="1.5" stroke-linecap="round"><path d="M6 8h12l-1.5 9a2 2 0 0 1-2 1.6H9.5a2 2 0 0 1-2-1.6Z"/><path d="M18 10h1.5a2 2 0 0 1 0 4H18"/></svg></div>
+      </div>
+      <div class="cinfo"><div class="cname">Americano</div><div class="cdesc">30ml espresso + 100ml agua caliente</div><span class="cbdg bh">Suave</span></div>
+      <div class="cprice">$2.000<small>COP</small></div>
+    </div>
+
+    <div class="card ch" data-p="Espresso Napolitano" data-thumb="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThtSMM7UtFdGDpogoZsI70ZnL7QYZ0B7nffQ&s" data-img="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThtSMM7UtFdGDpogoZsI70ZnL7QYZ0B7nffQ&s">
+      <div class="cimg">
+        <img class="thumb" src="" alt="Espresso Napolitano">
+        <div class="cimg-ph"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(200,85,24,.45)" stroke-width="1.5" stroke-linecap="round"><path d="M6 8h12l-1.5 9a2 2 0 0 1-2 1.6H9.5a2 2 0 0 1-2-1.6Z"/><path d="M18 10h1.5a2 2 0 0 1 0 4H18"/></svg></div>
+      </div>
+      <div class="cinfo"><div class="cname">Espresso Napolitano</div><div class="cdesc">Espresso concentrado con toque napolitano</div><span class="cbdg bh">Intenso</span></div>
+      <div class="cprice">$5.000<small>COP</small></div>
+    </div>
+
+    <div class="card ch" data-p="Capuchino" data-thumb="" data-img="">
+      <div class="cimg">
+        <img class="thumb" src="" alt="Capuchino">
+        <div class="cimg-ph"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(200,85,24,.45)" stroke-width="1.5" stroke-linecap="round"><path d="M8 2q.7 2 0 4M6 8h12l-1.5 9a2 2 0 0 1-2 1.6H9.5a2 2 0 0 1-2-1.6Z"/><path d="M18 10h1.5a2 2 0 0 1 0 4H18"/></svg></div>
+      </div>
+      <div class="cinfo"><div class="cname">Capuchino</div><div class="cdesc">30ml espresso + leche cremada con arte latte</div><span class="cbdg bp">Popular ✦</span></div>
+      <div class="cprice">$5.000<small>COP</small></div>
+    </div>
+
+    <div class="card ch" data-p="Mocca" data-thumb="" data-img="">
+      <div class="cimg">
+        <img class="thumb" src="" alt="Mocca">
+        <div class="cimg-ph"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(200,85,24,.45)" stroke-width="1.5" stroke-linecap="round"><path d="M6 8h12l-1.5 9a2 2 0 0 1-2 1.6H9.5a2 2 0 0 1-2-1.6Z"/><path d="M18 10h1.5a2 2 0 0 1 0 4H18"/></svg></div>
+      </div>
+      <div class="cinfo"><div class="cname">Mocca</div><div class="cdesc">Espresso + chocolate artesanal + leche cremada</div><span class="cbdg bh">Dulce</span></div>
+      <div class="cprice">$5.000<small>COP</small></div>
+    </div>
+
+    <div class="card ch" data-p="Latte" data-thumb="" data-img="">
+      <div class="cimg">
+        <img class="thumb" src="" alt="Latte">
+        <div class="cimg-ph"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(200,85,24,.45)" stroke-width="1.5" stroke-linecap="round"><path d="M8 2q.7 2 0 4M6 8h12l-1.5 9a2 2 0 0 1-2 1.6H9.5a2 2 0 0 1-2-1.6Z"/><path d="M18 10h1.5a2 2 0 0 1 0 4H18"/></svg></div>
+      </div>
+      <div class="cinfo"><div class="cname">Latte</div><div class="cdesc">15ml espresso + leche cremada aterciopelada</div><span class="cbdg bh">Suave</span></div>
+      <div class="cprice">$4.000<small>COP</small></div>
+    </div>
+
+    <div class="card ch" data-p="Agua de Panela" data-thumb="" data-img="">
+      <div class="cimg">
+        <img class="thumb" src="" alt="Agua de Panela">
+        <div class="cimg-ph"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(200,85,24,.45)" stroke-width="1.5" stroke-linecap="round"><path d="M6 8h12l-1.5 9a2 2 0 0 1-2 1.6H9.5a2 2 0 0 1-2-1.6Z"/><path d="M18 10h1.5a2 2 0 0 1 0 4H18"/><line x1="4" y1="20" x2="20" y2="20"/></svg></div>
+      </div>
+      <div class="cinfo"><div class="cname">Agua de Panela</div><div class="cdesc">Panela artesanal + agua + queso campesino</div><span class="cbdg bh">Tradicional</span></div>
+      <div class="cprice">$5.000<small>COP</small></div>
+    </div>
+
+    <div class="card ch" data-p="Aromática de Frutas" data-thumb="" data-img="">
+      <div class="cimg">
+        <img class="thumb" src="" alt="Aromática de Frutas">
+        <div class="cimg-ph"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(62,158,120,.45)" stroke-width="1.5" stroke-linecap="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div>
+      </div>
+      <div class="cinfo"><div class="cname">Aromática de Frutas</div><div class="cdesc">Frutas naturales + agua caliente infusionada</div><span class="cbdg bf">Natural</span></div>
+      <div class="cprice">$5.000<small>COP</small></div>
+    </div>
+
+    <div class="card ch" data-p="Milo Caliente" data-thumb="" data-img="">
+      <div class="cimg">
+        <img class="thumb" src="" alt="Milo Caliente">
+        <div class="cimg-ph"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(200,85,24,.45)" stroke-width="1.5" stroke-linecap="round"><path d="M6 8h12l-1.5 9a2 2 0 0 1-2 1.6H9.5a2 2 0 0 1-2-1.6Z"/><path d="M18 10h1.5a2 2 0 0 1 0 4H18"/></svg></div>
+      </div>
+      <div class="cinfo"><div class="cname">Milo Caliente</div><div class="cdesc">Milo + leche caliente reconfortante</div><span class="cbdg bh">Energético</span></div>
+      <div class="cprice">$5.000<small>COP</small></div>
+    </div>
+
+    <div class="card ch" data-p="Chocolate con Masmelos" data-thumb="" data-img="">
+      <div class="cimg">
+        <img class="thumb" src="" alt="Chocolate con Masmelos">
+        <div class="cimg-ph"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(200,85,24,.45)" stroke-width="1.5" stroke-linecap="round"><path d="M6 8h12l-1.5 9a2 2 0 0 1-2 1.6H9.5a2 2 0 0 1-2-1.6Z"/><path d="M18 10h1.5a2 2 0 0 1 0 4H18"/></svg></div>
+      </div>
+      <div class="cinfo"><div class="cname">Chocolate con Masmelos</div><div class="cdesc">Chocolate caliente + masmelos flotando</div><span class="cbdg bp">Especial</span></div>
+      <div class="cprice">$6.000<small>COP</small></div>
+    </div>
+
+    <div class="card ch" data-p="Chai Latte" data-thumb="" data-img="">
+      <div class="cimg">
+        <img class="thumb" src="" alt="Chai Latte">
+        <div class="cimg-ph"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(62,158,120,.45)" stroke-width="1.5" stroke-linecap="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div>
+      </div>
+      <div class="cinfo"><div class="cname">Chai Latte</div><div class="cdesc">Té negro + canela + clavos + cardamomo + leche</div><span class="cbdg bh">Especiado</span></div>
+      <div class="cprice">$5.000<small>COP</small></div>
+    </div>
+
+    <div class="card ch csp" data-p="Filtrado Especial" data-thumb="" data-img="">
+      <div class="cimg">
+        <img class="thumb" src="" alt="Filtrado Especial">
+        <div class="cimg-ph"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(200,160,24,.55)" stroke-width="1.5" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+      </div>
+      <div class="cinfo"><div class="cname">Filtrado Especial</div><div class="cdesc">400ml café Caturra de Oporapa, filtrado artesanal</div><span class="cbdg bp">Premium ✦</span></div>
+      <div class="cprice" style="color:#9A7808">$20.000<small>COP</small></div>
+    </div>
+
+  </div>
+</section>
+<div class="div"></div>
+
+<!-- ═══════════════════════════════════════════════════
+     BEBIDAS FRÍAS
+     ═══════════════════════════════════════════════════ -->
+<section class="sec sec-cold" id="frias">
+  <div class="sec-hd rev">
+    <div class="menu-particle mp-bean"  style="left:5%;top:15%;animation-duration:6s;animation-delay:0s;"></div>
+    <div class="menu-particle mp-leaf"  style="left:88%;top:25%;animation-duration:8s;animation-delay:1.5s;"></div>
+    <div class="menu-particle mp-spark" style="left:50%;top:10%;animation-duration:5s;animation-delay:.8s;width:12px;height:12px;"></div>
+    <div class="menu-particle mp-drop"  style="left:22%;top:60%;animation-duration:7s;animation-delay:2s;"></div>
+    <div class="menu-particle mp-dot"   style="left:75%;top:45%;animation-duration:9s;animation-delay:3s;width:9px;height:9px;"></div>
+    <span class="sec-ey">Refresco &amp; Energía</span>
+    <h2 class="sec-ttl">Bebidas <em>Frías</em></h2>
+    <div class="sec-rule"><div class="rDot" style="background:var(--bb)"></div></div>
+  </div>
+  <div class="cgrid">
+
+    <div class="card cc" data-p="Frappé" data-thumb="" data-img="">
+      <div class="cimg">
+        <img class="thumb" src="" alt="Frappé">
+        <div class="cimg-ph"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(30,94,168,.45)" stroke-width="1.5" stroke-linecap="round"><path d="M7 3h10l-2 18H9Z"/><rect x="9.5" y="7" width="3" height="2" rx=".5"/><line x1="15" y1="3" x2="11" y2="21"/></svg></div>
+      </div>
+      <div class="cinfo"><div class="cname">Frappé</div><div class="cdesc">Hielo + leche + azúcar + esencia + crema batida</div><span class="cbdg bp">Popular ✦</span></div>
+      <div class="cprice">$6.000<small>COP</small></div>
+    </div>
+
+    <div class="card cc" data-p="Granizado" data-thumb="" data-img="">
+      <div class="cimg">
+        <img class="thumb" src="" alt="Granizado">
+        <div class="cimg-ph"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(30,94,168,.45)" stroke-width="1.5" stroke-linecap="round"><path d="M7 3h10l-2 18H9Z"/><rect x="9.5" y="7" width="3" height="2" rx=".5"/></svg></div>
+      </div>
+      <div class="cinfo"><div class="cname">Granizado</div><div class="cdesc">Hielo + leche + azúcar + esencia de fruta</div><span class="cbdg bc">Fresco</span></div>
+      <div class="cprice">$6.000<small>COP</small></div>
+    </div>
+
+    <div class="card cc" data-p="Capuchino Frío" data-thumb="" data-img="">
+      <div class="cimg">
+        <img class="thumb" src="" alt="Capuchino Frío">
+        <div class="cimg-ph"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(30,94,168,.45)" stroke-width="1.5" stroke-linecap="round"><path d="M7 3h10l-2 18H9Z"/><rect x="9.5" y="7" width="3" height="2" rx=".5"/><rect x="12" y="11" width="3" height="2" rx=".5"/></svg></div>
+      </div>
+      <div class="cinfo"><div class="cname">Capuchino Frío</div><div class="cdesc">Hielo + espresso + leche + crema batida</div><span class="cbdg bc">Cremoso</span></div>
+      <div class="cprice">$5.000<small>COP</small></div>
+    </div>
+
+    <div class="card cc" data-p="Milo Frío" data-thumb="" data-img="">
+      <div class="cimg">
+        <img class="thumb" src="" alt="Milo Frío">
+        <div class="cimg-ph"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(30,94,168,.45)" stroke-width="1.5" stroke-linecap="round"><path d="M7 3h10l-2 18H9Z"/><rect x="9.5" y="11" width="3" height="2" rx=".5"/></svg></div>
+      </div>
+      <div class="cinfo"><div class="cname">Milo Frío</div><div class="cdesc">Hielo + Milo + leche fría energética</div><span class="cbdg bc">Energético</span></div>
+      <div class="cprice">$5.000<small>COP</small></div>
+    </div>
+
+    <div class="card cc" data-p="Cold Brew" data-thumb="" data-img="">
+      <div class="cimg">
+        <img class="thumb" src="" alt="Cold Brew">
+        <div class="cimg-ph"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(30,94,168,.45)" stroke-width="1.5" stroke-linecap="round"><path d="M7 3h10l-2 18H9Z"/><rect x="9.5" y="7" width="3" height="2" rx=".5"/><rect x="9.5" y="11" width="3" height="2" rx=".5"/></svg></div>
+      </div>
+      <div class="cinfo"><div class="cname">Cold Brew</div><div class="cdesc">Filtrado especial de extracción en frío 12-18h</div><span class="cbdg bc">Artesanal</span></div>
+      <div class="cprice">$5.000<small>COP</small></div>
+    </div>
+
+    <div class="card cc ca csp" data-p="Café Irlandés" data-thumb="" data-img="">
+      <div class="cimg">
+        <img class="thumb" src="" alt="Café Irlandés">
+        <div class="cimg-ph"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(139,26,26,.45)" stroke-width="1.5" stroke-linecap="round"><path d="M8 22V12M16 22V12M5 12h14M7 6l1-4h8l1 4"/></svg></div>
+      </div>
+      <div class="cinfo"><div class="cname">Café Irlandés</div><div class="cdesc">Whiskey + espresso + crema de leche batida</div><span class="cbdg ba">Con Licor</span></div>
+      <div class="cprice" style="color:#8B1A1A">$10.000<small>COP</small></div>
+    </div>
+
+    <div class="card cc ca csp" data-p="Asiático" data-thumb="" data-img="">
+      <div class="cimg">
+        <img class="thumb" src="" alt="Asiático">
+        <div class="cimg-ph"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(200,160,24,.55)" stroke-width="1.5" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+      </div>
+      <div class="cinfo"><div class="cname">Asiático</div><div class="cdesc">Leche condensada + whiskey + espresso + espuma + canela</div><span class="cbdg bp">Signature ✦</span></div>
+      <div class="cprice" style="color:#9A7808">$12.000<small>COP</small></div>
+    </div>
+
+    <div class="card cc ca csp" data-p="Affogato" data-thumb="" data-img="">
+      <div class="cimg">
+        <img class="thumb" src="" alt="Affogato">
+        <div class="cimg-ph"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(139,26,26,.45)" stroke-width="1.5" stroke-linecap="round"><path d="M4 6c0 4.4 3.6 8 8 8s8-3.6 8-8H4z"/><path d="M12 14v8"/></svg></div>
+      </div>
+      <div class="cinfo"><div class="cname">Affogato</div><div class="cdesc">Helado artesanal + espresso caliente + amaretto</div><span class="cbdg ba">Degustación</span></div>
+      <div class="cprice" style="color:#8B1A1A">$8.000<small>COP</small></div>
+    </div>
+
+    <div class="card cc ca csp" data-p="Copa de Vino Tinto" data-thumb="" data-img="">
+      <div class="cimg">
+        <img class="thumb" src="" alt="Copa de Vino Tinto">
+        <div class="cimg-ph"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(139,26,26,.45)" stroke-width="1.5" stroke-linecap="round"><path d="M8 22h8m-4-7v7M5 2l2 8a5 5 0 0 0 10 0l2-8H5z"/></svg></div>
+      </div>
+      <div class="cinfo"><div class="cname">Copa de Vino Tinto</div><div class="cdesc">Merlot · Malbec · Cabernet Sauvignon</div><span class="cbdg ba">Vino</span></div>
+      <div class="cprice" style="color:#8B1A1A">$10.000<small>COP</small></div>
+    </div>
+
+    <div class="card cc" data-p="Agua Natural" data-thumb="" data-img="">
+      <div class="cimg">
+        <img class="thumb" src="" alt="Agua Natural">
+        <div class="cimg-ph"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(30,94,168,.45)" stroke-width="1.5" stroke-linecap="round"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10c0-2.4-2-6.2-6-12z"/></svg></div>
+      </div>
+      <div class="cinfo"><div class="cname">Agua Natural</div><div class="cdesc">Agua mineral fría</div><span class="cbdg bc">Básico</span></div>
+      <div class="cprice">$4.000<small>COP</small></div>
+    </div>
+
+    <div class="card cc" data-p="Coca-Cola" data-thumb="" data-img="">
+      <div class="cimg">
+        <img class="thumb" src="" alt="Coca-Cola">
+        <div class="cimg-ph"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(30,94,168,.45)" stroke-width="1.5" stroke-linecap="round"><path d="M7 3h10l-2 18H9Z"/><rect x="9.5" y="9" width="5" height="3" rx=".5"/></svg></div>
+      </div>
+      <div class="cinfo"><div class="cname">Coca-Cola</div><div class="cdesc">Bien fría, perfecta con el tamal</div><span class="cbdg bc">Clásico</span></div>
+      <div class="cprice">$5.000<small>COP</small></div>
+    </div>
+
+  </div>
+</section>
+<div class="div"></div>
+
+<!-- ═══════════════════════════════════════════════════
+     PARA COMER
+     ═══════════════════════════════════════════════════ -->
+<section class="sec sec-food" id="comer">
+  <div class="sec-hd rev">
+    <div class="menu-particle mp-bean"  style="left:5%;top:15%;animation-duration:6s;animation-delay:0s;"></div>
+    <div class="menu-particle mp-leaf"  style="left:88%;top:25%;animation-duration:8s;animation-delay:1.5s;"></div>
+    <div class="menu-particle mp-spark" style="left:50%;top:10%;animation-duration:5s;animation-delay:.8s;width:12px;height:12px;"></div>
+    <div class="menu-particle mp-drop"  style="left:22%;top:60%;animation-duration:7s;animation-delay:2s;"></div>
+    <div class="menu-particle mp-dot"   style="left:75%;top:45%;animation-duration:9s;animation-delay:3s;width:9px;height:9px;"></div>
+    <span class="sec-ey">Del campo a la mesa</span>
+    <h2 class="sec-ttl">Para <em>Comer</em></h2>
+    <div class="sec-rule"><div class="rDot" style="background:var(--tl)"></div></div>
+  </div>
+  <div class="cgrid">
+
+    <div class="card cf" data-p="Arepa de Choclo" data-thumb="" data-img="">
+      <div class="cimg">
+        <img class="thumb" src="" alt="Arepa de Choclo">
+        <div class="cimg-ph"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(62,158,120,.45)" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3c3 4 3 14 0 18m0-18c-3 4-3 14 0 18M3 12h18"/></svg></div>
+      </div>
+      <div class="cinfo"><div class="cname">Arepa de Choclo</div><div class="cdesc">Maíz dulce artesanal, crujiente por fuera, suave por dentro</div><span class="cbdg bf">Tradicional</span></div>
+      <div class="cprice">$7.000<small>COP</small></div>
+    </div>
+
+    <div class="card cf csp" data-p="Tamal" data-thumb="" data-img="">
+      <div class="cimg">
+        <img class="thumb" src="" alt="Tamal">
+        <div class="cimg-ph"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(62,158,120,.5)" stroke-width="1.5" stroke-linecap="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div>
+      </div>
+      <div class="cinfo"><div class="cname">Tamal</div><div class="cdesc">Tamal casero envuelto en hoja, receta de la región</div><span class="cbdg bp">Casero ✦</span></div>
+      <div class="cprice">$8.000<small>COP</small></div>
+    </div>
+
+    <div class="card cf" data-p="Sándwich" data-thumb="" data-img="">
+      <div class="cimg">
+        <img class="thumb" src="" alt="Sándwich">
+        <div class="cimg-ph"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(62,158,120,.45)" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="6" width="20" height="3" rx="1"/><rect x="2" y="15" width="20" height="3" rx="1"/><path d="M4 9h16M4 15h16"/></svg></div>
+      </div>
+      <div class="cinfo"><div class="cname">Sándwich</div><div class="cdesc">Pan artesanal con rellenos frescos de la casa</div><span class="cbdg bf">Ligero</span></div>
+      <div class="cprice">$4.000<small>COP</small></div>
+    </div>
+
+    <div class="card cf" data-p="Donas" data-thumb="" data-img="">
+      <div class="cimg">
+        <img class="thumb" src="" alt="Donas">
+        <div class="cimg-ph"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(62,158,120,.45)" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg></div>
+      </div>
+      <div class="cinfo"><div class="cname">Donas</div><div class="cdesc">Esponjosas, azucaradas, perfectas con el café</div><span class="cbdg bf">Dulce</span></div>
+      <div class="cprice">$3.000<small>COP</small></div>
+    </div>
+
+    <div class="card cf" data-p="Tortas" data-thumb="" data-img="">
+      <div class="cimg">
+        <img class="thumb" src="" alt="Tortas">
+        <div class="cimg-ph"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(62,158,120,.45)" stroke-width="1.5" stroke-linecap="round"><path d="M20 12V22H4V12"/><rect x="2" y="7" width="20" height="5" rx="2"/><path d="M12 7V3m-4 4V5m8 2V5"/></svg></div>
+      </div>
+      <div class="cinfo"><div class="cname">Tortas</div><div class="cdesc">Torta del día, horneada fresca en la cafetería</div><span class="cbdg bf">Fresco</span></div>
+      <div class="cprice">$4.000<small>COP</small></div>
+    </div>
+
+    <div class="card cf" data-p="Achiras" data-thumb="" data-img="">
+      <div class="cimg">
+        <img class="thumb" src="" alt="Achiras">
+        <div class="cimg-ph"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(62,158,120,.45)" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></div>
+      </div>
+      <div class="cinfo"><div class="cname">Achiras</div><div class="cdesc">Galletas típicas del Huila, crujientes y sabrosas</div><span class="cbdg bf">Regional</span></div>
+      <div class="cprice">$2.000<small>COP</small></div>
+    </div>
+
+    <div class="card cf" data-p="Galletas de Coco" data-thumb="" data-img="">
+      <div class="cimg">
+        <img class="thumb" src="" alt="Galletas de Coco">
+        <div class="cimg-ph"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(62,158,120,.45)" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
+      </div>
+      <div class="cinfo"><div class="cname">Galletas de Coco</div><div class="cdesc">Galletas artesanales de coco rallado tostado</div><span class="cbdg bf">Artesanal</span></div>
+      <div class="cprice">$2.000<small>COP</small></div>
+    </div>
+
+    <div class="card cf csp" data-p="Brownies" data-thumb="" data-img="">
+      <div class="cimg">
+        <img class="thumb" src="" alt="Brownies">
+        <div class="cimg-ph"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(139,80,40,.5)" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 9v12m6-12v12"/></svg></div>
+      </div>
+      <div class="cinfo"><div class="cname">Brownies</div><div class="cdesc">Húmedos, intensamente chocolatosos, favorito del menú</div><span class="cbdg bp">Favorito ✦</span></div>
+      <div class="cprice">$6.000<small>COP</small></div>
+    </div>
+
+  </div>
+</section>
+<div class="div"></div>
+
+<!-- ═══════════════════════════════════════════════════
+     CERVEZAS & SPIRITS
+     ═══════════════════════════════════════════════════ -->
+<section class="sec sec-beer" id="cervezas">
+  <div class="sec-hd rev">
+    <div class="menu-particle mp-bean"  style="left:5%;top:15%;animation-duration:6s;animation-delay:0s;"></div>
+    <div class="menu-particle mp-leaf"  style="left:88%;top:25%;animation-duration:8s;animation-delay:1.5s;"></div>
+    <div class="menu-particle mp-spark" style="left:50%;top:10%;animation-duration:5s;animation-delay:.8s;width:12px;height:12px;"></div>
+    <div class="menu-particle mp-drop"  style="left:22%;top:60%;animation-duration:7s;animation-delay:2s;"></div>
+    <div class="menu-particle mp-dot"   style="left:75%;top:45%;animation-duration:9s;animation-delay:3s;width:9px;height:9px;"></div>
+    <span class="sec-ey">Frías &amp; Perfectas</span>
+    <h2 class="sec-ttl"><em>Cervezas</em> &amp; Spirits</h2>
+    <div class="sec-rule"><div class="rDot" style="background:#7A4A28"></div></div>
+  </div>
+  <div class="cgrid">
+
+    <div class="card cb" data-p="Stella Artois" data-thumb="" data-img="">
+      <div class="cimg">
+        <img class="thumb" src="" alt="Stella Artois">
+        <div class="cimg-ph"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(138,80,40,.45)" stroke-width="1.5" stroke-linecap="round"><path d="M10 2h4v3.5C16 7 17 9 17 11v9a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-9c0-2 1-4 3-5.5Z"/><rect x="8.5" y="12" width="7" height="4" rx=".5"/><line x1="10" y1="5" x2="14" y2="5"/></svg></div>
+      </div>
+      <div class="cinfo"><div class="cname">Stella Artois</div><div class="cdesc">Lager belga premium, refrescante y elegante</div><span class="cbdg bb2">Importada</span></div>
+      <div class="cprice">$9.000<small>COP</small></div>
+    </div>
+
+    <div class="card cb" data-p="Corona" data-thumb="" data-img="">
+      <div class="cimg">
+        <img class="thumb" src="" alt="Corona">
+        <div class="cimg-ph"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(138,80,40,.45)" stroke-width="1.5" stroke-linecap="round"><path d="M10 2h4v3.5C16 7 17 9 17 11v9a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-9c0-2 1-4 3-5.5Z"/><rect x="8.5" y="12" width="7" height="4" rx=".5"/><line x1="10" y1="5" x2="14" y2="5"/></svg></div>
+      </div>
+      <div class="cinfo"><div class="cname">Corona</div><div class="cdesc">Cerveza mexicana, perfecta con limón</div><span class="cbdg bb2">Importada</span></div>
+      <div class="cprice">$9.000<small>COP</small></div>
+    </div>
+
+    <div class="card cb" data-p="BBC" data-thumb="" data-img="">
+      <div class="cimg">
+        <img class="thumb" src="" alt="BBC">
+        <div class="cimg-ph"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(138,80,40,.45)" stroke-width="1.5" stroke-linecap="round"><path d="M10 2h4v3.5C16 7 17 9 17 11v9a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-9c0-2 1-4 3-5.5Z"/><rect x="8.5" y="12" width="7" height="4" rx=".5"/><line x1="10" y1="5" x2="14" y2="5"/></svg></div>
+      </div>
+      <div class="cinfo"><div class="cname">BBC</div><div class="cdesc">Bogotá Beer Company, orgullo craft nacional</div><span class="cbdg bb2">Nacional</span></div>
+      <div class="cprice">$9.000<small>COP</small></div>
+    </div>
+
+    <div class="card cb csp" data-p="Artesanal Laboyana" data-thumb="" data-img="">
+      <div class="cimg">
+        <img class="thumb" src="" alt="Artesanal Laboyana">
+        <div class="cimg-ph"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(62,158,120,.5)" stroke-width="1.5" stroke-linecap="round"><path d="M10 2h4v3.5C16 7 17 9 17 11v9a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-9c0-2 1-4 3-5.5Z"/><rect x="8.5" y="12" width="7" height="4" rx=".5"/><circle cx="12" cy="9" r="1"/><line x1="10" y1="5" x2="14" y2="5"/></svg></div>
+      </div>
+      <div class="cinfo"><div class="cname">Artesanal Laboyana</div><div class="cdesc">Cerveza artesanal del Huila, sabor único de la región</div><span class="cbdg bp">Local ✦</span></div>
+      <div class="cprice">$9.000<small>COP</small></div>
+    </div>
+
+    <div class="card cb" data-p="Club Colombia" data-thumb="" data-img="">
+      <div class="cimg">
+        <img class="thumb" src="" alt="Club Colombia">
+        <div class="cimg-ph"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(138,80,40,.45)" stroke-width="1.5" stroke-linecap="round"><path d="M10 2h4v3.5C16 7 17 9 17 11v9a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-9c0-2 1-4 3-5.5Z"/><rect x="8.5" y="12" width="7" height="4" rx=".5"/><line x1="10" y1="5" x2="14" y2="5"/></svg></div>
+      </div>
+      <div class="cinfo"><div class="cname">Club Colombia</div><div class="cdesc">La cerveza colombiana por excelencia</div><span class="cbdg bb2">Nacional</span></div>
+      <div class="cprice">$9.000<small>COP</small></div>
+    </div>
+
+    <div class="card cb ca csp" data-p="Smirnoff" data-thumb="" data-img="">
+      <div class="cimg">
+        <img class="thumb" src="" alt="Smirnoff">
+        <div class="cimg-ph"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(139,26,26,.45)" stroke-width="1.5" stroke-linecap="round"><path d="M8 22V12M16 22V12M5 12h14M7 6l1-4h8l1 4"/></svg></div>
+      </div>
+      <div class="cinfo"><div class="cname">Smirnoff</div><div class="cdesc">Vodka premium, ideal para combinados</div><span class="cbdg ba">Spirits</span></div>
+      <div class="cprice" style="color:#8B1A1A">$13.000<small>COP</small></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="foot">
+  <div class="hero-particle" style="width:5px;height:5px;background:rgba(62,188,120,.3);left:20%;animation-duration:18s;animation-delay:0s;position:absolute;"></div>
+  <div class="hero-particle" style="width:4px;height:4px;background:rgba(200,160,24,.35);left:70%;animation-duration:22s;animation-delay:5s;position:absolute;"></div>
+  <div class="hero-particle" style="width:6px;height:6px;background:rgba(240,114,40,.28);left:50%;animation-duration:16s;animation-delay:8s;position:absolute;"></div>
+
+  <svg class="flogo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <defs><radialGradient id="fbg" cx="42%" cy="38%" r="62%"><stop offset="0%" stop-color="#9B2218"/><stop offset="100%" stop-color="#6A0E0A"/></radialGradient></defs>
+    <circle cx="100" cy="100" r="96" fill="url(#fbg)"/>
+    <circle cx="100" cy="100" r="88" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="1.5"/>
+    <polygon points="42,128 65,80 88,128" fill="rgba(255,255,255,.87)"/>
+    <polygon points="65,128 100,50 135,128" fill="white"/>
+    <polygon points="112,128 135,80 158,128" fill="rgba(255,255,255,.87)"/>
+    <polygon points="100,50 92,68 108,68" fill="rgba(255,255,255,.4)"/>
+    <circle cx="100" cy="68" r="11" fill="rgba(210,170,5,.8)"/>
+    <circle cx="100" cy="68" r="7" fill="rgba(240,220,40,.7)"/>
+    <text x="100" y="154" text-anchor="middle" fill="white" font-family="Georgia,serif" font-size="20" font-weight="bold" letter-spacing="4" opacity=".97">ambu</text>
+    <path d="M50 146 Q100 162 150 146" stroke="rgba(255,255,255,.22)" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    <circle cx="68" cy="110" r="1.5" fill="rgba(240,220,40,.5)"/>
+    <circle cx="132" cy="110" r="1.5" fill="rgba(240,220,40,.5)"/>
+  </svg>
+
+  <div class="fname">AMBÚ</div>
+  <div class="ftag">Sabores que conectan momentos</div>
+  <div class="fline"></div>
+  <p class="fdesc">Una cafetería con raíces en la tierra,<br>donde cada sorbo cuenta una historia<br>del campo colombiano.</p>
+
+  <div class="ftags">
+    <span class="ftag2">
+      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:4px"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Oporapa · Huila
+    </span>
+    <span class="ftag2">
+      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:4px"><path d="M12 22C6.48 22 2 17.52 2 12S6.48 2 12 2s10 4.48 10 10-4.48 10-10 10z"/><path d="M8 12h8M12 8v8"/></svg>
+      100% Arábica
+    </span>
+    <span class="ftag2">
+      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:4px"><path d="M8 2q.7 2 0 4M6 8h12l-1.5 9a2 2 0 0 1-2 1.6H9.5a2 2 0 0 1-2-1.6Z"/></svg>
+      Variedad Caturra
+    </span>
+  </div>
+
+  <div class="foot-sep"></div>
+  <p class="fcopy">© Ambú Café · Colombia · Hecho con ❤️ en el Huila</p>
+</footer>
+
+<!-- ═══ MODAL ═══ -->
+<div class="mbg" id="modal" role="dialog" aria-modal="true">
+  <div class="msh">
+    <div class="mpull"></div>
+    <div class="mhero">
+      <button class="mcls" id="mcls">✕</button>
+      <!-- imagen real del modal -->
+      <img class="mhero-img" id="mImg" src="" alt="">
+      <!-- placeholder del modal (visible cuando no hay imagen) -->
+      <div class="mhero-ph" id="mPh">
+        <div id="mPhIco"></div>
+        <span>Sin foto aún</span>
+      </div>
+      <div class="mfade"></div>
+      <div class="mbadge" id="mBdg"></div>
+    </div>
+    <div class="mbody">
+      <div class="mtop">
+        <div class="mname" id="mNm"></div>
+        <div class="mpb"><div class="mprice" id="mPr"></div><div class="mplbl">COP</div></div>
+      </div>
+      <div class="mrule"></div>
+      <p class="mdesc" id="mDs"></p>
+      <div class="msec">Ingredientes</div>
+      <div class="mings" id="mIng"></div>
+      <div class="mnote" id="mNt" style="display:none"></div>
+      <button class="mcta">✦ &nbsp; Pide este producto &nbsp; ✦</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     DATOS DEL MENÚ
+     Cada producto tiene:
+       p  → precio
+       b  → etiqueta del badge
+       bc → clase CSS del badge
+       d  → descripción larga (modal)
+       i  → ingredientes [[emoji, texto], ...]
+       n  → nota al pie (modal)
+       ph → SVG placeholder para el modal
+     ═══════════════════════════════════════════════════ -->
+<script>
+const P={
+  'Espresso':{p:'$4.000',b:'Clásico',bc:'bh',d:'La base de todo gran café. 18-20ml a 92°C sobre café Caturra de Oporapa, molido al momento. Concentrado, aterciopelado, crema dorada.',i:[['☕','Café Caturra — Oporapa'],['💧','Agua filtrada 92°C'],['⏱','Extracción 25-30 seg']],n:'☀️ Si la crema sale muy oscura o clara, cuéntanos — lo ajustamos para ti.',ph:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="rgba(200,85,24,.38)" stroke-width="1.5" stroke-linecap="round"><path d="M8 2q.7 2 0 4m4-4q.7 2 0 4M6 8h12l-1.5 9a2 2 0 0 1-2 1.6H9.5a2 2 0 0 1-2-1.6Z"/><path d="M18 10h1.5a2 2 0 0 1 0 4H18"/></svg>'},
+  'Americano':{p:'$2.000',b:'Suave',bc:'bh',d:'30ml de espresso con 100ml de agua caliente — taza amplia, suave y llena de matices del café de origen.',i:[['☕','30ml Espresso'],['💧','100ml Agua caliente'],['🌊','Ratio 1:3']],n:'💡 Nació en Italia en la WWII cuando los soldados diluían el espresso para imitar el café de casa.',ph:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="rgba(200,85,24,.38)" stroke-width="1.5" stroke-linecap="round"><path d="M6 8h12l-1.5 9a2 2 0 0 1-2 1.6H9.5a2 2 0 0 1-2-1.6Z"/><path d="M18 10h1.5a2 2 0 0 1 0 4H18"/></svg>'},
+  'Espresso Napolitano':{p:'$5.000',b:'Intenso',bc:'bh',d:'El espresso más concentrado e intenso, con perfil oscuro y robusto que rinde tributo a la cultura cafetera del sur de Italia.',i:[['☕','Espresso concentrado'],['🌑','Tostión oscura'],['🍫','Notas de chocolate']],n:'🇮🇹 Nápoles es la ciudad donde el espresso se convirtió en arte de barrio.',ph:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="rgba(200,85,24,.38)" stroke-width="1.5" stroke-linecap="round"><path d="M6 8h12l-1.5 9a2 2 0 0 1-2 1.6H9.5a2 2 0 0 1-2-1.6Z"/><path d="M18 10h1.5a2 2 0 0 1 0 4H18"/></svg>'},
+  'Capuchino':{p:'$5.000',b:'Popular',bc:'bp',d:'30ml espresso coronados con leche vaporizada sedosa y arte latte. Equilibrio perfecto — casi una pena revolver.',i:[['☕','30ml Espresso'],['🥛','Leche entera cremada'],['☁️','Espuma aterciopelada'],['🎨','Arte latte']],n:'🎨 Nuestros baristas hacen arte en cada taza. Tómale foto antes de beberlo.',ph:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="rgba(200,85,24,.38)" stroke-width="1.5" stroke-linecap="round"><path d="M8 2q.7 2 0 4M6 8h12l-1.5 9a2 2 0 0 1-2 1.6H9.5a2 2 0 0 1-2-1.6Z"/><path d="M18 10h1.5a2 2 0 0 1 0 4H18"/></svg>'},
+  'Mocca':{p:'$5.000',b:'Dulce',bc:'bh',d:'Espresso + chocolate artesanal del Huila + leche cremada. Conquista a los amantes del dulce sin renunciar al café.',i:[['☕','30ml Espresso'],['🍫','30ml Chocolate artesanal'],['🥛','Leche cremada'],['✨','Toque de vainilla']],n:'🍫 El cacao que usamos viene del Huila — la misma tierra que nos da nuestro café.',ph:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="rgba(200,85,24,.38)" stroke-width="1.5" stroke-linecap="round"><path d="M6 8h12l-1.5 9a2 2 0 0 1-2 1.6H9.5a2 2 0 0 1-2-1.6Z"/><path d="M18 10h1.5a2 2 0 0 1 0 4H18"/></svg>'},
+  'Latte':{p:'$4.000',b:'Suave',bc:'bh',d:'15ml espresso con generosa leche cremada micro-burbuja a 65°C. La bebida más amable del menú — cremosa, cálida, perfecta.',i:[['☕','15ml Espresso'],['🥛','Leche vaporizada'],['🌡️','65°C exactos'],['☁️','Micro-espuma sedosa']],n:'☁️ El secreto está en la temperatura — siempre 65°C para preservar la dulzura natural.',ph:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="rgba(200,85,24,.38)" stroke-width="1.5" stroke-linecap="round"><path d="M8 2q.7 2 0 4M6 8h12l-1.5 9a2 2 0 0 1-2 1.6H9.5a2 2 0 0 1-2-1.6Z"/><path d="M18 10h1.5a2 2 0 0 1 0 4H18"/></svg>'},
+  'Agua de Panela':{p:'$5.000',b:'Tradicional',bc:'bh',d:'Panela artesanal derretida con caramelo natural de caña, acompañada de queso campesino fresco. El sabor más colombiano del menú.',i:[['🍬','Panela de caña artesanal'],['💧','Agua'],['🧀','Queso campesino fresco']],n:'🇨🇴 El agua de panela con queso es el desayuno más querido de las montañas colombianas.',ph:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="rgba(200,85,24,.38)" stroke-width="1.5" stroke-linecap="round"><path d="M6 8h12l-1.5 9a2 2 0 0 1-2 1.6H9.5a2 2 0 0 1-2-1.6Z"/><path d="M18 10h1.5a2 2 0 0 1 0 4H18"/><line x1="4" y1="20" x2="20" y2="20"/></svg>'},
+  'Aromática de Frutas':{p:'$5.000',b:'Natural',bc:'bf',d:'Frutas frescas de temporada infusionadas en agua caliente. Libera aceites esenciales y azúcares naturales — perfecta sin cafeína.',i:[['🍓','Frutas frescas de temporada'],['💧','Agua caliente infusionada'],['🌿','Sin azúcar añadida']],n:'🌸 Pregúntale al barista qué fruta hay hoy — usamos lo que esté en temporada.',ph:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="rgba(62,158,120,.4)" stroke-width="1.5" stroke-linecap="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>'},
+  'Milo Caliente':{p:'$5.000',b:'Energético',bc:'bh',d:'Milo con leche caliente entera — cremosa, dulce, con ese sabor maltoso que te transporta a la infancia. Energía en estado puro.',i:[['🥛','Leche entera caliente'],['🌾','Milo Malta & Cacao'],['💪','Vitaminas y minerales']],n:'⚡ El Milo es energético sin cafeína — perfecto para niños y adultos por igual.',ph:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="rgba(200,85,24,.38)" stroke-width="1.5" stroke-linecap="round"><path d="M6 8h12l-1.5 9a2 2 0 0 1-2 1.6H9.5a2 2 0 0 1-2-1.6Z"/><path d="M18 10h1.5a2 2 0 0 1 0 4H18"/></svg>'},
+  'Chocolate con Masmelos':{p:'$6.000',b:'Especial',bc:'bp',d:'Chocolate oscuro con leche caliente, coronado con masmelos que se derriten lentamente creando vetas dulces irresistibles.',i:[['🍫','Chocolate oscuro artesanal'],['🥛','Leche entera caliente'],['☁️','Masmelos'],['✨','Canela opcional']],n:'🎉 Perfecta para compartir — pide dos y hazle feliz el día a alguien.',ph:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="rgba(200,85,24,.38)" stroke-width="1.5" stroke-linecap="round"><path d="M6 8h12l-1.5 9a2 2 0 0 1-2 1.6H9.5a2 2 0 0 1-2-1.6Z"/><path d="M18 10h1.5a2 2 0 0 1 0 4H18"/></svg>'},
+  'Chai Latte':{p:'$5.000',b:'Especiado',bc:'bh',d:'Té negro con canela, clavos y cardamomo mezclado con leche vaporizada. Cálido, aromático, profundamente reconfortante.',i:[['🍵','Té negro'],['🌿','Canela en rama'],['🌱','Clavos de olor'],['🫚','Cardamomo verde'],['🥛','Leche vaporizada']],n:'🌏 El chai se hace hervido en la leche — nuestra versión respeta esa esencia.',ph:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="rgba(62,158,120,.4)" stroke-width="1.5" stroke-linecap="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>'},
+  'Filtrado Especial':{p:'$20.000',b:'Premium ✦',bc:'bp',d:'Nuestra joya. 400ml de café Caturra a 1.700m en Oporapa, filtrado artesanal 4 minutos. Floral al inicio, frutal en el medio, a nuez al final.',i:[['🏔️','Café Caturra — Oporapa, Huila'],['⚖️','18g café / 300ml agua'],['🌡️','Agua 94°C'],['⏱','4 minutos de filtrado'],['🌺','Notas florales y frutales']],n:'🏆 Este es el café que nos define. Si solo pides uno en Ambú, que sea este.',ph:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="rgba(200,160,24,.5)" stroke-width="1.5" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'},
+  'Frappé':{p:'$6.000',b:'Popular ✦',bc:'bp',d:'Hielo triturado con leche, azúcar y esencia a elección, batido hasta textura cremosa helada con crema batida encima.',i:[['🧊','Hielo triturado'],['🥛','Leche fría'],['🍬','Azúcar'],['🌸','Esencia a elección'],['🍦','Crema batida']],n:'❄️ Elige: vainilla, caramelo, avellana, fresa o café. Pregúntale al barista.',ph:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="rgba(30,94,168,.4)" stroke-width="1.5" stroke-linecap="round"><path d="M7 3h10l-2 18H9Z"/><rect x="9.5" y="7" width="3" height="2" rx=".5"/><line x1="15" y1="3" x2="11" y2="21"/></svg>'},
+  'Granizado':{p:'$6.000',b:'Fresco',bc:'bc',d:'Hielo granulado con leche, azúcar y esencia de fruta — cada sorbo tiene esa textura que cruje entre los dientes.',i:[['🧊','Hielo granulado'],['🥛','Leche fría'],['🍬','Azúcar'],['🍓','Esencia de fruta']],n:'🔊 El truco: no mezclarlo demasiado — el hielo granulado se siente en cada sorbo.',ph:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="rgba(30,94,168,.4)" stroke-width="1.5" stroke-linecap="round"><path d="M7 3h10l-2 18H9Z"/><rect x="9.5" y="7" width="3" height="2" rx=".5"/></svg>'},
+  'Capuchino Frío':{p:'$5.000',b:'Cremoso',bc:'bc',d:'Todo lo que amas del capuchino, helado. Espresso frío sobre hielo con leche fría y crema batida que se mezcla lentamente.',i:[['☕','Espresso frío'],['🧊','Hielo'],['🥛','Leche fría'],['🍦','Crema batida']],n:'🌡️ Si te gusta más intenso, pide doble espresso — con gusto.',ph:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="rgba(30,94,168,.4)" stroke-width="1.5" stroke-linecap="round"><path d="M7 3h10l-2 18H9Z"/><rect x="9.5" y="7" width="3" height="2" rx=".5"/><rect x="12" y="11" width="3" height="2" rx=".5"/></svg>'},
+  'Milo Frío':{p:'$5.000',b:'Energético',bc:'bc',d:'El Milo en versión helada. Con leche fría sobre hielo — energético, cremoso y nostálgico a cualquier hora.',i:[['🌾','Milo Malta & Cacao'],['🥛','Leche fría entera'],['🧊','Hielo']],n:'💚 Del equipo que mezcla el Milo hasta que espume — aquí lo entendemos.',ph:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="rgba(30,94,168,.4)" stroke-width="1.5" stroke-linecap="round"><path d="M7 3h10l-2 18H9Z"/><rect x="9.5" y="11" width="3" height="2" rx=".5"/></svg>'},
+  'Cold Brew':{p:'$5.000',b:'Artesanal',bc:'bc',d:'Filtrado Especial extraído en frío 12-18 horas — sin calor. Oscuro, sedoso, con solo los azúcares naturales y sabores suaves.',i:[['🏔️','Filtrado Especial de origen'],['❄️','Extracción en frío 12-18h'],['🧊','Hielo']],n:'⏳ El cold brew requiere casi un día de preparación. La paciencia tiene su recompensa.',ph:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="rgba(30,94,168,.4)" stroke-width="1.5" stroke-linecap="round"><path d="M7 3h10l-2 18H9Z"/><rect x="9.5" y="7" width="3" height="2" rx=".5"/><rect x="9.5" y="11" width="3" height="2" rx=".5"/></svg>'},
+  'Café Irlandés':{p:'$10.000',b:'Con Licor',bc:'ba',d:'Whiskey con espresso recién extraído y crema de leche batida flotando en la superficie. Estimulante y relajante a la vez.',i:[['🥃','Whiskey premium'],['☕','Espresso fresco'],['🍦','Crema de leche batida']],n:'🍀 La receta original lleva azúcar morena — pídelo así y con gusto lo hacemos.',ph:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="rgba(139,26,26,.4)" stroke-width="1.5" stroke-linecap="round"><path d="M8 22V12M16 22V12M5 12h14M7 6l1-4h8l1 4"/></svg>'},
+  'Asiático':{p:'$12.000',b:'Signature ✦',bc:'bp',d:'La bebida signature de Ambú. Leche condensada, whiskey, espresso, espuma y canela molida. Cada capa cambia la experiencia.',i:[['🍯','Leche condensada'],['🥃','Whiskey'],['☕','Espresso doble'],['☁️','Espuma de leche'],['🌿','Canela fresca']],n:'⭐ Nuestra bebida más pedida. Si vienes por primera vez — empieza aquí.',ph:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="rgba(200,160,24,.5)" stroke-width="1.5" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'},
+  'Affogato':{p:'$8.000',b:'Degustación',bc:'ba',d:'Helado artesanal + espresso caliente vertido encima. El choque frío-calor crea una experiencia única. El amaretto lo eleva.',i:[['🍨','Helado artesanal'],['☕','Espresso caliente'],['🍒','Amaretto'],['❄️🔥','Contraste frío-calor']],n:'🎭 Bébelo rápido para vivir el contraste completo mientras el helado aún se derrite.',ph:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="rgba(139,26,26,.4)" stroke-width="1.5" stroke-linecap="round"><path d="M4 6c0 4.4 3.6 8 8 8s8-3.6 8-8H4z"/><path d="M12 14v8"/></svg>'},
+  'Copa de Vino Tinto':{p:'$10.000',b:'Vino',bc:'ba',d:'Selección rotatoria entre Merlot suave, Malbec argentino y Cabernet Sauvignon. Pregunta al barista cuál descorchamos hoy.',i:[['🍷','Merlot / Malbec / Cabernet'],['🍇','Uvas seleccionadas'],['🧀','Ideal con achiras']],n:'🍇 El vino cambia según la semana — siempre buscamos cepas interesantes.',ph:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="rgba(139,26,26,.4)" stroke-width="1.5" stroke-linecap="round"><path d="M8 22h8m-4-7v7M5 2l2 8a5 5 0 0 0 10 0l2-8H5z"/></svg>'},
+  'Agua Natural':{p:'$4.000',b:'Básico',bc:'bc',d:'Agua mineral natural, fría y pura. El mejor acompañamiento entre sorbo y sorbo de café de origen.',i:[['💧','Agua mineral'],['❄️','Bien fría']],n:'💧 Siempre recomendamos acompañar el espresso con agua — limpia el paladar.',ph:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="rgba(30,94,168,.4)" stroke-width="1.5" stroke-linecap="round"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10c0-2.4-2-6.2-6-12z"/></svg>'},
+  'Coca-Cola':{p:'$5.000',b:'Clásico',bc:'bc',d:'La clásica de siempre, bien fría. Con el tamal de la casa es una combinación que no se ve venir pero no decepciona.',i:[['🥤','Coca-Cola original'],['🧊','Con bastante hielo']],n:'🤫 La Coca-Cola fría con el tamal de la casa — pruébalo.',ph:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="rgba(30,94,168,.4)" stroke-width="1.5" stroke-linecap="round"><path d="M7 3h10l-2 18H9Z"/><rect x="9.5" y="9" width="5" height="3" rx=".5"/></svg>'},
+  'Arepa de Choclo':{p:'$7.000',b:'Tradicional',bc:'bf',d:'Maíz dulce del campo colombiano, molido a mano. Tostada en plancha: costra dorada crujiente, por dentro suave y tierna.',i:[['🌽','Maíz choclo dulce'],['🧀','Queso campesino'],['🧈','Mantequilla'],['🔥','Plancha de hierro']],n:'🌽 Mejor caliente y recién hecha — con el queso derritiéndose adentro.',ph:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="rgba(62,158,120,.42)" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3c3 4 3 14 0 18m0-18c-3 4-3 14 0 18M3 12h18"/></svg>'},
+  'Tamal':{p:'$8.000',b:'Casero ✦',bc:'bp',d:'Masa de maíz sazonada con guiso criollo, envuelta en hoja de bijao y cocinada al vapor por horas. Sabe a región.',i:[['🌽','Masa de maíz sazonada'],['🥩','Guiso criollo'],['🌿','Hoja de bijao'],['⏳','Cocido al vapor']],n:'🍃 La hoja de bijao le da ese aroma tan particular — patrimonio gastronómico real.',ph:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="rgba(62,158,120,.45)" stroke-width="1.5" stroke-linecap="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>'},
+  'Sándwich':{p:'$4.000',b:'Ligero',bc:'bf',d:'Pan artesanal con rellenos frescos de la casa. Rápido, satisfactorio y honesto — perfecto para acompañar el café.',i:[['🍞','Pan artesanal'],['🥬','Lechuga fresca'],['🍅','Tomate'],['🧀','Queso'],['🥩','Proteína del día']],n:'🥪 Pregunta por el relleno del día — rotamos según lo que esté fresco.',ph:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="rgba(62,158,120,.42)" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="6" width="20" height="3" rx="1"/><rect x="2" y="15" width="20" height="3" rx="1"/></svg>'},
+  'Donas':{p:'$3.000',b:'Dulce',bc:'bf',d:'Esponjosas, azucaradas y perfectas. Ligeras, miga tierna, brillo de azúcar glaseada. El poder de mejorar cualquier tarde.',i:[['🌾','Harina artesanal'],['🍬','Azúcar glaseada'],['🥚','Huevo fresco'],['🧈','Mantequilla']],n:'☕ Una dona con espresso es una combinación que los italianos hubieran inventado.',ph:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="rgba(62,158,120,.42)" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>'},
+  'Tortas':{p:'$4.000',b:'Fresco',bc:'bf',d:'La torta del día, horneada en la mañana. Zanahoria, banano, maracuyá o chocolate — siempre húmeda y esponjosa.',i:[['🥚','Huevos frescos'],['🌾','Harina'],['🍌','Fruta de temporada'],['🍯','Endulzada naturalmente']],n:'🎂 Pregunta cuál es la torta del día — nunca es la misma dos veces.',ph:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="rgba(62,158,120,.42)" stroke-width="1.5" stroke-linecap="round"><path d="M20 12V22H4V12"/><rect x="2" y="7" width="20" height="5" rx="2"/><path d="M12 7V3m-4 4V5m8 2V5"/></svg>'},
+  'Achiras':{p:'$2.000',b:'Regional',bc:'bf',d:'Las galletas más famosas del Huila. Crujientes, textura arenosa, sabor a almidón de achira que no se parece a nada más.',i:[['🌿','Almidón de achira'],['🧀','Queso blanco'],['🥚','Huevo'],['🧂','Sal y secreto']],n:'🏔️ Las achiras son la snack oficial del Huila. Ya no podrás vivir sin ellas.',ph:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="rgba(62,158,120,.42)" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>'},
+  'Galletas de Coco':{p:'$2.000',b:'Artesanal',bc:'bf',d:'Crujientes, doradas y perfumadas a coco. Artesanales con coco rallado tostado que les da ese aroma tropical inconfundible.',i:[['🥥','Coco rallado tostado'],['🌾','Harina'],['🍬','Azúcar morena'],['🧈','Mantequilla']],n:'🥥 El coco se tuesta justo antes de mezclar — ese paso hace toda la diferencia.',ph:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="rgba(62,158,120,.42)" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>'},
+  'Brownies':{p:'$6.000',b:'Favorito ✦',bc:'bp',d:'El postre más pedido. Húmedos en el centro, corteza ligeramente crujiente, intensamente chocolatosos. Chocolate oscuro de verdad.',i:[['🍫','Chocolate oscuro 70%'],['🥚','Huevos frescos'],['🧈','Mantequilla real'],['🌾','Harina mínima'],['🍯','Azúcar morena']],n:'🔥 El secreto: chocolate de verdad y no hornear de más. La humedad es intencional.',ph:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="rgba(139,80,40,.45)" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 9v12m6-12v12"/></svg>'},
+  'Stella Artois':{p:'$9.000',b:'Importada',bc:'bb2',d:'Lager belga símbolo de elegancia casual. Dorada, limpia, espuma densa. Amarga suavemente, refrescante, servida a 4°C.',i:[['🌾','Cebada seleccionada'],['🍃','Lúpulo Saaz'],['💧','Agua filtrada']],n:'🏆 Más de 40 premios internacionales. La servimos muy fría en vaso.',ph:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="rgba(138,80,40,.42)" stroke-width="1.5" stroke-linecap="round"><path d="M10 2h4v3.5C16 7 17 9 17 11v9a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-9c0-2 1-4 3-5.5Z"/><rect x="8.5" y="12" width="7" height="4" rx=".5"/><line x1="10" y1="5" x2="14" y2="5"/></svg>'},
+  'Corona':{p:'$9.000',b:'Importada',bc:'bb2',d:'La cerveza de la playa que llegó a las montañas. Ligera, cristalina, refrescante — con gajo de limón en el cuello.',i:[['🌾','Cebada y maíz'],['🍃','Lúpulo suave'],['🍋','+ Limón recomendado']],n:'🍋 Introduce el limón, pon el dedo y voltea — se mezcla sola.',ph:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="rgba(138,80,40,.42)" stroke-width="1.5" stroke-linecap="round"><path d="M10 2h4v3.5C16 7 17 9 17 11v9a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-9c0-2 1-4 3-5.5Z"/><rect x="8.5" y="12" width="7" height="4" rx=".5"/><line x1="10" y1="5" x2="14" y2="5"/></svg>'},
+  'BBC':{p:'$9.000',b:'Nacional',bc:'bb2',d:'Bogotá Beer Company, el orgullo craft de Colombia. Cervezas de carácter con personalidad propia.',i:[['🌾','Maltas especiales'],['🌺','Lúpulos aromáticos'],['🇨🇴','Hecha en Colombia']],n:'🇨🇴 Apoyar BBC es apoyar la industria craft nacional.',ph:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="rgba(138,80,40,.42)" stroke-width="1.5" stroke-linecap="round"><path d="M10 2h4v3.5C16 7 17 9 17 11v9a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-9c0-2 1-4 3-5.5Z"/><rect x="8.5" y="12" width="7" height="4" rx=".5"/><line x1="10" y1="5" x2="14" y2="5"/></svg>'},
+  'Artesanal Laboyana':{p:'$9.000',b:'Local ✦',bc:'bp',d:'Hija del Huila — elaborada con agua de las montañas. Carácter único que solo el terroir local puede dar.',i:[['💧','Agua de las montañas del Huila'],['🌾','Maltas locales'],['🌿','Hierbas regionales']],n:'🏔️ Cada lote es diferente — el agua de las montañas varía con las estaciones.',ph:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="rgba(62,158,120,.45)" stroke-width="1.5" stroke-linecap="round"><path d="M10 2h4v3.5C16 7 17 9 17 11v9a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-9c0-2 1-4 3-5.5Z"/><rect x="8.5" y="12" width="7" height="4" rx=".5"/><circle cx="12" cy="9" r="1"/><line x1="10" y1="5" x2="14" y2="5"/></svg>'},
+  'Club Colombia':{p:'$9.000',b:'Nacional',bc:'bb2',d:'La cerveza con más historia del país. Lager suave, equilibrada y consistente. La cerveza de las celebraciones colombianas.',i:[['🌾','Cebada premium'],['🍃','Lúpulo selecto'],['🇨🇴','Orgullo colombiano']],n:'🇨🇴 La primera cerveza premium nacional del país.',ph:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="rgba(138,80,40,.42)" stroke-width="1.5" stroke-linecap="round"><path d="M10 2h4v3.5C16 7 17 9 17 11v9a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-9c0-2 1-4 3-5.5Z"/><rect x="8.5" y="12" width="7" height="4" rx=".5"/><line x1="10" y1="5" x2="14" y2="5"/></svg>'},
+  'Smirnoff':{p:'$13.000',b:'Spirits',bc:'ba',d:'Vodka triple destilado, filtrado en carbón activo. Pureza cristalina — solo sobre hielo o como base de combinados.',i:[['🌾','Destilado de grano'],['🔄','Triple destilación'],['⬛','Filtrado en carbón']],n:'🍹 El barista puede combinarlo con tónica, jugo, o hielo y limón.',ph:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="rgba(139,26,26,.4)" stroke-width="1.5" stroke-linecap="round"><path d="M8 22V12M16 22V12M5 12h14M7 6l1-4h8l1 4"/></svg>'},
+};
+
+/* ═══════════════════════════════════════════════════
+   MODAL — apertura con soporte de imagen real
+   Lee data-img de la card para la imagen del modal.
+   Si está vacío, muestra el placeholder SVG del modal.
+   ═══════════════════════════════════════════════════ */
+const modal = document.getElementById('modal');
+const mclsBtn = document.getElementById('mcls');
+
+function openM(name, imgUrl) {
+  const p = P[name]; if (!p) return;
+
+  // Textos
+  document.getElementById('mNm').textContent = name;
+  document.getElementById('mPr').textContent = p.p;
+  document.getElementById('mDs').textContent = p.d;
+  const b = document.getElementById('mBdg');
+  b.textContent = p.b; b.className = 'mbadge ' + p.bc;
+  document.getElementById('mIng').innerHTML = p.i.map(([e,l]) => `<div class="ming"><span>${e}</span>${l}</div>`).join('');
+  const nt = document.getElementById('mNt');
+  nt.style.display = p.n ? 'block' : 'none'; nt.textContent = p.n || '';
+
+  // Placeholder SVG del modal
+  document.getElementById('mPhIco').innerHTML = p.ph || '';
+  const ph = document.getElementById('mPh');
+  ph.style.display = 'flex';
+
+  // Imagen real del modal
+  const mImg = document.getElementById('mImg');
+  mImg.src = ''; mImg.classList.remove('ld');
+
+  if (imgUrl) {
+    const tmp = new Image();
+    tmp.onload = () => {
+      mImg.src = imgUrl;
+      mImg.classList.add('ld');
+      ph.style.display = 'none';
+    };
+    tmp.onerror = () => { /* mantiene placeholder */ };
+    tmp.src = imgUrl;
+  }
+
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  document.querySelector('.mbody').scrollTop = 0;
+}
+
+function closeM() { modal.classList.remove('open'); document.body.style.overflow = ''; }
+mclsBtn.addEventListener('click', closeM);
+modal.addEventListener('click', e => { if (e.target === modal) closeM(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeM(); });
+
+/* ═══════════════════════════════════════════════════
+   THUMBNAILS — carga imagen real de la card
+   Lee data-thumb. Si está vacío, mantiene el placeholder.
+   ═══════════════════════════════════════════════════ */
+document.querySelectorAll('.card').forEach(card => {
+  const name   = card.getAttribute('data-p');
+  const thumb  = card.getAttribute('data-thumb');
+  const imgUrl = card.getAttribute('data-img');
+
+  // Cargar thumbnail si tiene URL
+  if (thumb) {
+    const thumbEl = card.querySelector('img.thumb');
+    if (thumbEl) {
+      thumbEl.onload = () => thumbEl.classList.add('ld');
+      thumbEl.onerror = () => { thumbEl.src = ''; };
+      thumbEl.src = thumb;
+    }
+  }
+
+  // Abrir modal al hacer click
+  if (name && P[name]) {
+    card.addEventListener('click', () => openM(name, imgUrl));
+  }
+});
+
+/* Swipe down para cerrar modal */
+let ty = 0;
+const sh = document.querySelector('.msh');
+sh.addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
+sh.addEventListener('touchmove', e => {
+  if (e.touches[0].clientY - ty > 70 && document.querySelector('.mbody').scrollTop === 0) closeM();
+}, { passive: true });
+
+/* ═══ INTERSECTION OBSERVERS ═══ */
+const revObs = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); revObs.unobserve(e.target); } });
+}, { threshold: .08 });
+document.querySelectorAll('.rev').forEach(el => revObs.observe(el));
+
+const cardObs = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) {
+    e.target.querySelectorAll('.card').forEach((c, i) => setTimeout(() => c.classList.add('vis'), i * 58));
+    cardObs.unobserve(e.target);
+  }});
+}, { threshold: .03 });
+document.querySelectorAll('.cgrid').forEach(g => cardObs.observe(g));
+
+const secObs = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis-sec'); });
+}, { threshold: .04 });
+document.querySelectorAll('.sec').forEach(s => secObs.observe(s));
+
+/* ═══ NAV + BACK TO TOP ═══ */
+const btt = document.getElementById('btt');
+const navEl = document.getElementById('nav');
+const ss = ['calientes', 'frias', 'comer', 'cervezas'];
+
+window.addEventListener('scroll', () => {
+  btt.classList.toggle('on', window.scrollY > 420);
+  let cur = ss[0];
+  ss.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - navEl.offsetHeight - 12) cur = id;
+  });
+  document.querySelectorAll('.ntab').forEach(t => t.classList.toggle('active', t.getAttribute('data-s') === cur));
+}, { passive: true });
+
+function goTo(id, tab) {
+  const el = document.getElementById(id);
+  if (el) window.scrollTo({ top: el.offsetTop - navEl.offsetHeight - 6, behavior: 'smooth' });
+  document.querySelectorAll('.ntab').forEach(t => t.classList.remove('active'));
+  tab.classList.add('active');
+}
+
+/* ═══ CARD 3D TILT ═══ */
+document.querySelectorAll('.card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5;
+    const y = (e.clientY - r.top) / r.height - .5;
+    card.style.transform = `translateY(-4px) rotateX(${-y * 5}deg) rotateY(${x * 5}deg) scale(1.008)`;
+  });
+  card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+});
+
+/* ═══ CLICK SPARK ═══ */
+document.querySelectorAll('.card').forEach(card => {
+  card.addEventListener('click', e => {
+    const spark = document.createElement('div');
+    spark.style.cssText = `position:fixed;left:${e.clientX - 6}px;top:${e.clientY - 6}px;width:12px;height:12px;background:rgba(62,158,120,.7);border-radius:50%;pointer-events:none;z-index:9999;animation:sparkBurst .5s ease forwards;`;
+    document.body.appendChild(spark);
+    setTimeout(() => spark.remove(), 500);
+  });
+});
+
+/* ═══ HERO PARALLAX ═══ */
+window.addEventListener('scroll', () => {
+  const s = window.scrollY;
+  const land = document.querySelector('.hero-land');
+  if (land) land.style.transform = `translateY(${s * .04}px)`;
+}, { passive: true });
+</script>
+</body>
+</html>
